@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="robots" content="noindex, nofollow">
+<title>Área do Cliente | Atlas Conecta</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,700;0,800;0,900;1,800;1,900&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--deep:#0a1b3d;--ink:#03091a;--blue:#007bff;--cyan:#00d4ff;--metal:#c0c5ce;--text:#eaf2ff;--muted:#9db4d6;--line:rgba(0,212,255,.18);--steel:rgba(160,180,205,.45);
+--chrome:linear-gradient(180deg,#fff 0%,#dbe4f0 26%,#8b99ad 48%,#f8fbff 62%,#7c8a9f 82%,#eef4fb 100%);
+--electric:linear-gradient(180deg,#9beaff 0%,#00d4ff 42%,#007bff 74%,#b6f4ff 100%);
+--panel:linear-gradient(145deg,rgba(70,95,128,.34),rgba(16,39,68,.9) 30%,rgba(7,22,47,.94) 68%,rgba(38,61,92,.88));
+--bevel:inset 0 1px 0 rgba(255,255,255,.28),inset 0 -1px 0 rgba(0,0,0,.55),0 16px 38px rgba(0,0,0,.35)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:radial-gradient(900px 520px at 85% 0%,rgba(0,123,255,.22),transparent 60%),linear-gradient(180deg,#07162f,#03091a 420px);color:var(--text);font-family:"Manrope",system-ui,sans-serif;line-height:1.6;min-height:100vh}
+a{color:var(--cyan);text-decoration:none}a:hover{text-decoration:underline}
+h1,h2,h3{font-family:"Archivo",sans-serif;line-height:1.12}
+.wrap{width:min(1180px,100% - 36px);margin-inline:auto}
+header{border-bottom:1px solid var(--steel);background:linear-gradient(180deg,rgba(24,42,68,.94),rgba(6,20,43,.94));position:sticky;top:0;z-index:20}
+.nav{display:flex;align-items:center;gap:16px;min-height:68px;flex-wrap:wrap;padding:8px 0}
+.brand{display:flex;align-items:center;gap:11px;color:#fff}.brand:hover{text-decoration:none}
+.brand svg{width:38px;height:38px;filter:drop-shadow(0 0 7px rgba(0,170,255,.55))}
+.bname{font-family:"Archivo",sans-serif;font-weight:900;font-style:italic;font-size:1.12rem;background:var(--chrome);-webkit-background-clip:text;background-clip:text;color:transparent}
+.bname span{background:var(--electric);-webkit-background-clip:text;background-clip:text;color:transparent}
+.bsub{display:block;font-size:.58rem;letter-spacing:.24em;color:var(--muted);text-transform:uppercase}
+.nav .spacer{margin-left:auto;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:11px 22px;border-radius:12px;font-weight:800;font-size:.94rem;border:1px solid #aebed2;cursor:pointer;font-family:inherit;color:#f8fbff;text-shadow:0 1px 2px rgba(0,0,0,.7);
+background:linear-gradient(180deg,#52647d,#1a2d49 20%,#07172f 52%,#253b5b 80%,#71839a);box-shadow:inset 0 1px 1px rgba(255,255,255,.55),inset 0 -2px 5px rgba(0,0,0,.6),0 7px 18px rgba(0,0,0,.4)}
+.btn:hover{filter:brightness(1.16);text-decoration:none}
+.btn-primary{border-color:#9cecff;background:linear-gradient(180deg,#a7f1ff,#168dff 20%,#0054bd 52%,#07316d 80%,#00bfff)}
+.btn[disabled]{opacity:.45;cursor:not-allowed;filter:grayscale(.4)}
+.btn-small{min-height:40px;padding:8px 16px;font-size:.88rem}
+.demo-banner{background:rgba(255,190,60,.12);border-bottom:1px solid rgba(255,190,60,.4);color:#ffe1a1;font-size:.88rem;font-weight:700;text-align:center;padding:9px 16px}
+main{padding:44px 0 70px}
+.auth-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:start}
+.kicker{display:inline-flex;align-items:center;gap:10px;font-size:.78rem;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:var(--cyan);margin-bottom:14px}
+.kicker::before{content:"";width:34px;height:2px;background:linear-gradient(90deg,var(--blue),var(--cyan))}
+.hero h1{font-size:clamp(2rem,4.4vw,3.3rem);font-weight:900;font-style:italic;background:var(--chrome);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 5px 9px rgba(0,0,0,.65))}
+.hero h1 .grad{background:var(--electric);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{margin-top:16px;color:#cfe2fb;max-width:54ch}
+.feats{display:grid;gap:12px;margin-top:28px}
+.feat{display:flex;gap:14px;background:rgba(8,24,56,.72);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.feat b{color:#fff}.feat p{margin:2px 0 0;color:var(--muted);font-size:.93rem}
+.card{background:var(--panel);border:1px solid var(--steel);border-radius:20px;padding:30px;box-shadow:var(--bevel)}
+.card h2{font-size:1.5rem;font-weight:900;font-style:italic}
+.card .sub{color:var(--muted);margin:8px 0 22px;font-size:.95rem}
+.field{margin-bottom:14px}.field label{display:block;font-size:.84rem;font-weight:800;margin-bottom:7px;color:#d7e7fd}
+.field input,.field select,.field textarea{width:100%;min-height:50px;background:rgba(3,12,32,.65);border:1px solid rgba(0,212,255,.28);border-radius:12px;color:#fff;font-family:inherit;font-size:1rem;padding:12px 14px;outline:none}
+.field textarea{min-height:110px;resize:vertical}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--cyan)}
+.field select option{background:#071633}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.msg{margin-top:14px;font-weight:700;font-size:.93rem;min-height:1.4em}
+.msg.err{color:#ff9d9d}.msg.ok{color:#5ff2b0}
+.auth-links{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:18px;font-size:.92rem;font-weight:700}
+.demo-box{margin-top:22px;border:1px dashed rgba(255,190,60,.55);border-radius:14px;padding:16px;background:rgba(255,190,60,.07);font-size:.9rem;color:#ffe9bd}
+.demo-box code{color:#fff;font-weight:800}
+.hidden{display:none!important}
+/* App */
+.app-grid{display:grid;grid-template-columns:250px 1fr;gap:26px;align-items:start}
+.side{background:var(--panel);border:1px solid var(--steel);border-radius:18px;padding:22px;box-shadow:var(--bevel);position:sticky;top:92px}
+.side .who{padding-bottom:16px;border-bottom:1px solid var(--line);margin-bottom:14px}
+.side .who b{font-family:"Archivo",sans-serif;font-size:1.05rem;display:block}
+.side .who small{color:var(--muted);word-break:break-all}
+.role{display:inline-block;margin-top:8px;font-size:.7rem;font-weight:900;letter-spacing:.1em;text-transform:uppercase;color:#7fe6ff;border:1px solid rgba(0,212,255,.45);padding:4px 10px;border-radius:999px}
+.side nav{display:grid;gap:6px}
+.side nav button{text-align:left;min-height:46px;padding:11px 14px;border-radius:11px;border:1px solid transparent;background:transparent;color:#d7e7fd;font-family:inherit;font-weight:800;font-size:.94rem;cursor:pointer}
+.side nav button:hover{background:rgba(0,123,255,.14);color:#fff}
+.side nav button.active{background:linear-gradient(180deg,rgba(0,140,255,.4),rgba(0,60,140,.4));border-color:rgba(0,212,255,.5);color:#fff}
+.panel h2{font-size:clamp(1.5rem,3vw,2.1rem);font-weight:900;font-style:italic}
+.panel .lead{color:var(--muted);margin:8px 0 24px;max-width:70ch}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:22px}
+.stat{background:var(--panel);border:1px solid var(--steel);border-radius:16px;padding:22px;box-shadow:var(--bevel)}
+.stat b{font-family:"Archivo",sans-serif;font-size:1.9rem;font-weight:900;display:block;line-height:1.1}
+.stat b em{font-style:normal;color:var(--cyan)}
+.stat span{color:var(--muted);font-size:.85rem;font-weight:700}
+.box{background:rgba(8,24,56,.72);border:1px solid var(--line);border-radius:18px;padding:26px;margin-bottom:20px}
+.box h3{font-size:1.2rem;font-weight:900;font-style:italic;margin-bottom:12px}
+.empty{border:1px dashed rgba(160,180,205,.45);border-radius:14px;padding:26px;text-align:center;color:var(--muted)}
+.empty b{color:#fff;display:block;font-size:1.05rem;margin-bottom:6px}
+.item{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;border:1px solid var(--line);border-radius:13px;padding:15px 18px;margin-bottom:10px;background:rgba(3,12,32,.5)}
+.item b{color:#fff}.item small{color:var(--muted);display:block}
+.badge{font-size:.72rem;font-weight:900;letter-spacing:.06em;text-transform:uppercase;padding:5px 11px;border-radius:999px;background:rgba(0,212,255,.14);color:#7fe6ff;border:1px solid rgba(0,212,255,.4)}
+.badge.done{background:rgba(46,232,154,.14);color:#5ff2b0;border-color:rgba(46,232,154,.4)}
+.badge.wait{background:rgba(255,190,60,.14);color:#ffd166;border-color:rgba(255,190,60,.4)}
+.shortcuts{display:flex;flex-wrap:wrap;gap:12px}
+table{width:100%;border-collapse:collapse;font-size:.93rem}
+th,td{text-align:left;padding:11px 10px;border-bottom:1px solid rgba(0,212,255,.12);vertical-align:top}
+th{color:var(--muted);font-size:.76rem;text-transform:uppercase;letter-spacing:.08em}
+footer{border-top:1px solid var(--line);padding:30px 0;color:#6f87ab;font-size:.88rem;text-align:center}
+@media(max-width:920px){.auth-grid{grid-template-columns:1fr}.app-grid{grid-template-columns:1fr}.side{position:static}.side nav{grid-template-columns:repeat(2,1fr)}.stats{grid-template-columns:1fr}}
+@media(max-width:560px){.frow{grid-template-columns:1fr}.card{padding:24px}.side nav{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="index.html" aria-label="Atlas Conecta — voltar ao site">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="ag" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e8eef7"/><stop offset=".55" stop-color="#8fa3bd"/><stop offset="1" stop-color="#e8eef7"/></linearGradient></defs><path d="M24 4 L44 42 L35.5 42 L24 17 L12.5 42 L4 42 Z" fill="url(#ag)"/><path d="M3 33 C14 40, 34 40, 45 27" fill="none" stroke="#00d4ff" stroke-width="3.4" stroke-linecap="round"/></svg>
+      <span><span class="bname">ATLAS <span>CONECTA</span></span><span class="bsub">Área do Cliente</span></span>
+    </a>
+    <span class="spacer">
+      <a class="btn btn-small" href="index.html">← Voltar ao site</a>
+      <a class="btn btn-primary btn-small" href="https://wa.me/5571982098092" target="_blank" rel="noopener">WhatsApp (71) 98209-8092</a>
+      <button class="btn btn-small hidden" id="logoutBtn" type="button">Sair</button>
+    </span>
+  </div>
+</header>
+<div class="demo-banner">PROTÓTIPO LOCAL — dados ficam só neste navegador (localStorage). Não é o sistema real de clientes/faturas. Não use senha verdadeira.</div>
+
+<main class="wrap">
+  <!-- ===== AUTENTICAÇÃO ===== -->
+  <section id="authView" class="auth-grid">
+    <div class="hero">
+      <span class="kicker">Área do Cliente</span>
+      <h1>Tecnologia que conecta.<br><span class="grad">Segurança que protege.</span><br>Soluções para sua região.</h1>
+      <p>Internet e conectividade, câmeras e segurança eletrônica e instalações e serviços elétricos — soluções para residências e empresas em Camaçari, Salvador, Lauro de Freitas e Simões Filho. Candeias e outras localidades, sob consulta.</p>
+      <div class="feats">
+        <div class="feat"><div><b>Painel do cliente</b><p>Serviços contratados, situação, avisos e histórico de solicitações.</p></div></div>
+        <div class="feat"><div><b>Financeiro</b><p>Faturas, boletos e 2ª via quando a integração com o sistema de cobrança estiver ativa.</p></div></div>
+        <div class="feat"><div><b>Orçamento e suporte</b><p>Solicite orçamento e abra chamado técnico acompanhando o andamento.</p></div></div>
+      </div>
+      <p style="margin-top:22px"><strong>Horário de atendimento:</strong> segunda a sábado, das 8h às 15h.</p>
+    </div>
+
+    <div>
+      <!-- Login -->
+      <form class="card" id="loginForm" novalidate>
+        <h2>Entrar</h2>
+        <p class="sub">Acesse com seu login (e-mail) e senha cadastrados.</p>
+        <div class="field"><label for="li-email">Login / e-mail</label><input id="li-email" type="email" autocomplete="username" placeholder="voce@email.com" required></div>
+        <div class="field"><label for="li-pass">Senha</label><input id="li-pass" type="password" autocomplete="current-password" placeholder="Sua senha" required></div>
+        <button class="btn btn-primary" type="submit" style="width:100%">Entrar</button>
+        <p class="msg" id="loginMsg" role="status" aria-live="polite"></p>
+        <div class="auth-links">
+          <a href="#" id="goRegister">Primeiro acesso / criar conta</a>
+          <a href="#" id="goRecover">Esqueci minha senha</a>
+        </div>
+        <div class="demo-box"><strong>Contas de demonstração (protótipo):</strong><br>
+          Cliente: <code>cliente@demo.atlas</code> / <code>Cliente@2026</code><br>
+          Admin: <code>admin@atlasconecta.net.br</code> / <code>Atlas@2026</code><br>
+          <button class="btn btn-small" type="button" id="fillDemo" style="margin-top:10px">Preencher cliente demo</button>
+          <button class="btn btn-small" type="button" id="fillAdmin" style="margin-top:10px">Preencher admin demo</button>
+        </div>
+      </form>
+
+      <!-- Primeiro acesso / cadastro -->
+      <form class="card hidden" id="registerForm" novalidate>
+        <h2>Primeiro acesso</h2>
+        <p class="sub">Crie sua conta de demonstração. Na produção, o cadastro é validado pela Atlas e cada cliente vê somente os próprios dados.</p>
+        <div class="field"><label for="rg-name">Nome completo *</label><input id="rg-name" type="text" autocomplete="name" required></div>
+        <div class="frow">
+          <div class="field"><label for="rg-email">E-mail (login) *</label><input id="rg-email" type="email" autocomplete="email" required></div>
+          <div class="field"><label for="rg-phone">WhatsApp</label><input id="rg-phone" type="tel" autocomplete="tel" placeholder="(71) 9...."></div>
+        </div>
+        <div class="frow">
+          <div class="field"><label for="rg-city">Cidade</label>
+            <select id="rg-city"><option>Camaçari – BA</option><option>Salvador – BA</option><option>Lauro de Freitas – BA</option><option>Simões Filho – BA</option><option>Candeias – BA (sob consulta)</option><option>Outra localidade (sob consulta)</option></select></div>
+          <div class="field"><label for="rg-doc">CPF/CNPJ (opcional na demo)</label><input id="rg-doc" type="text" inputmode="numeric" placeholder="Não informe documento real no protótipo"></div>
+        </div>
+        <div class="frow">
+          <div class="field"><label for="rg-pass">Senha * (mín. 8)</label><input id="rg-pass" type="password" autocomplete="new-password" required></div>
+          <div class="field"><label for="rg-pass2">Confirmar senha *</label><input id="rg-pass2" type="password" autocomplete="new-password" required></div>
+        </div>
+        <button class="btn btn-primary" type="submit" style="width:100%">Criar conta e entrar</button>
+        <p class="msg" id="registerMsg" role="status" aria-live="polite"></p>
+        <div class="auth-links"><a href="#" class="backLogin">← Já tenho conta</a></div>
+      </form>
+
+      <!-- Recuperação -->
+      <form class="card hidden" id="recoverForm" novalidate>
+        <h2>Recuperar senha</h2>
+        <p class="sub">Na produção, você recebe um link seguro por e-mail/WhatsApp. Neste protótipo local, gere um código de demonstração e defina a nova senha aqui mesmo.</p>
+        <div class="field"><label for="rc-email">E-mail cadastrado</label><input id="rc-email" type="email" autocomplete="email" required></div>
+        <button class="btn" type="button" id="rcSend" style="width:100%">Gerar código de demonstração</button>
+        <div id="rcStep2" class="hidden" style="margin-top:16px">
+          <div class="field"><label for="rc-code">Código recebido</label><input id="rc-code" type="text" inputmode="numeric" placeholder="6 dígitos"></div>
+          <div class="field"><label for="rc-pass">Nova senha (mín. 8)</label><input id="rc-pass" type="password" autocomplete="new-password"></div>
+          <button class="btn btn-primary" type="submit" style="width:100%">Redefinir senha</button>
+        </div>
+        <p class="msg" id="recoverMsg" role="status" aria-live="polite"></p>
+        <div class="auth-links"><a href="#" class="backLogin">← Voltar ao login</a></div>
+      </form>
+    </div>
+  </section>
+
+  <!-- ===== APP ===== -->
+  <section id="appView" class="app-grid hidden">
+    <aside class="side">
+      <div class="who"><b id="whoName">—</b><small id="whoEmail">—</small><br><span class="role" id="whoRole">Cliente</span></div>
+      <nav id="sideNav" aria-label="Área do Cliente">
+        <button type="button" data-tab="painel" class="active">Painel</button>
+        <button type="button" data-tab="financeiro">Financeiro</button>
+        <button type="button" data-tab="orcamento">Solicitar orçamento</button>
+        <button type="button" data-tab="suporte">Suporte técnico</button>
+        <button type="button" data-tab="cadastro">Meu cadastro</button>
+        <button type="button" data-tab="admin" id="adminTabBtn" class="hidden">Administração (demo)</button>
+      </nav>
+      <p style="margin-top:18px;font-size:.86rem;color:var(--muted)">Atendimento<br><strong style="color:#fff">Seg–sáb, 8h–15h</strong><br><a href="https://wa.me/5571982098092" target="_blank" rel="noopener">WhatsApp (71) 98209-8092</a></p>
+    </aside>
+
+    <div class="panel">
+      <!-- Painel -->
+      <div data-pane="painel">
+        <h2 id="helloTitle">Painel do cliente</h2>
+        <p class="lead">Serviços contratados, situação, avisos e atalhos. Somente os seus dados aparecem aqui.</p>
+        <div class="stats">
+          <div class="stat"><b id="stServices">0</b><span>Serviços contratados</span></div>
+          <div class="stat"><b id="stOpen">0</b><span>Solicitações em andamento</span></div>
+          <div class="stat"><b><em>—</em></b><span>Faturas (aguardando integração)</span></div>
+        </div>
+        <div class="box"><h3>Avisos e comunicados</h3><div id="noticesList"></div></div>
+        <div class="box"><h3>Meus serviços</h3><div id="servicesList"></div></div>
+        <div class="box"><h3>Atalhos</h3>
+          <div class="shortcuts">
+            <button class="btn btn-primary" type="button" data-goto="financeiro">Faturas e boletos</button>
+            <button class="btn" type="button" data-goto="orcamento">Novo orçamento</button>
+            <button class="btn" type="button" data-goto="suporte">Abrir chamado</button>
+          </div>
+        </div>
+        <div class="box"><h3>Histórico de solicitações</h3><div id="historyList"></div></div>
+      </div>
+
+      <!-- Financeiro -->
+      <div data-pane="financeiro" class="hidden">
+        <h2>Financeiro</h2>
+        <p class="lead">Faturas, boletos de internet, valores, vencimentos, pendências, pagamentos realizados e 2ª via.</p>
+        <div class="box">
+          <div class="empty">
+            <b>Nenhuma fatura para exibir — aguardando integração</b>
+            Ainda não há sistema financeiro/provedor de cobrança conectado, por isso nenhuma fatura, boleto ou pagamento é inventado aqui.
+            Quando a integração for ativada, suas faturas reais aparecem nesta tela, somente para a sua conta.
+          </div>
+          <div class="shortcuts" style="margin-top:18px">
+            <button class="btn" type="button" disabled title="Disponível após integração">Consultar faturas</button>
+            <button class="btn" type="button" disabled title="Disponível após integração">2ª via de boleto</button>
+            <button class="btn" type="button" disabled title="Disponível após integração">Histórico financeiro</button>
+            <a class="btn btn-primary" href="https://wa.me/5571982098092?text=Ol%C3%A1%2C%20Atlas%20Conecta!%20Preciso%20de%20ajuda%20com%20minha%20fatura%2Fboleto." target="_blank" rel="noopener">Pedir ajuda no WhatsApp</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Orçamento -->
+      <div data-pane="orcamento" class="hidden">
+        <h2>Solicitar orçamento</h2>
+        <p class="lead">Internet depende de viabilidade técnica no endereço. Câmeras e elétrica conforme região e características do projeto.</p>
+        <form class="box" id="quoteForm" novalidate>
+          <div class="frow">
+            <div class="field"><label for="q-service">Serviço desejado *</label>
+              <select id="q-service"><option>Internet e conectividade</option><option>Instalação de câmeras</option><option>Sistemas de segurança eletrônica</option><option>Serviços elétricos</option><option>Instalações e manutenções</option></select></div>
+            <div class="field"><label for="q-city">Cidade *</label>
+              <select id="q-city"><option>Camaçari – BA</option><option>Salvador – BA</option><option>Lauro de Freitas – BA</option><option>Simões Filho – BA</option><option>Candeias – BA (sob consulta)</option><option>Outra localidade (sob consulta)</option></select></div>
+          </div>
+          <div class="field"><label for="q-address">Endereço / bairro *</label><input id="q-address" type="text" placeholder="Rua, número, bairro, ponto de referência"></div>
+          <div class="field"><label for="q-desc">Descreva a necessidade *</label><textarea id="q-desc" placeholder="Ex.: Quero internet para casa e 4 câmeras com acesso pelo celular."></textarea></div>
+          <button class="btn btn-primary" type="submit">Enviar solicitação</button>
+          <p class="msg" id="quoteMsg" role="status" aria-live="polite"></p>
+        </form>
+        <div class="box"><h3>Minhas solicitações de orçamento</h3><div id="quotesList"></div></div>
+      </div>
+
+      <!-- Suporte -->
+      <div data-pane="suporte" class="hidden">
+        <h2>Suporte técnico</h2>
+        <p class="lead">Abra um chamado, informe o problema e acompanhe o andamento. Urgente? Chame no WhatsApp (71) 98209-8092, seg–sáb 8h–15h.</p>
+        <form class="box" id="ticketForm" novalidate>
+          <div class="frow">
+            <div class="field"><label for="t-type">Tipo *</label>
+              <select id="t-type"><option>Problema na internet</option><option>Câmera / monitoramento</option><option>Serviço elétrico</option><option>Solicitar manutenção</option><option>Outro</option></select></div>
+            <div class="field"><label for="t-priority">Prioridade</label>
+              <select id="t-priority"><option>Normal</option><option>Alta</option><option>Baixa</option></select></div>
+          </div>
+          <div class="field"><label for="t-desc">Descreva o problema *</label><textarea id="t-desc" placeholder="O que aconteceu? Desde quando? Alguma luz/erro no equipamento?"></textarea></div>
+          <button class="btn btn-primary" type="submit">Abrir chamado</button>
+          <p class="msg" id="ticketMsg" role="status" aria-live="polite"></p>
+        </form>
+        <div class="box"><h3>Meus chamados</h3><div id="ticketsList"></div></div>
+      </div>
+
+      <!-- Cadastro -->
+      <div data-pane="cadastro" class="hidden">
+        <h2>Meu cadastro</h2>
+        <p class="lead">Consulte e atualize seus dados. Na produção, alterações sensíveis podem exigir confirmação da Atlas (LGPD).</p>
+        <form class="box" id="profileForm" novalidate>
+          <div class="field"><label for="p-name">Nome completo</label><input id="p-name" type="text"></div>
+          <div class="frow">
+            <div class="field"><label for="p-email">E-mail (login)</label><input id="p-email" type="email" disabled></div>
+            <div class="field"><label for="p-phone">WhatsApp</label><input id="p-phone" type="tel"></div>
+          </div>
+          <div class="frow">
+            <div class="field"><label for="p-city">Cidade</label>
+              <select id="p-city"><option>Camaçari – BA</option><option>Salvador – BA</option><option>Lauro de Freitas – BA</option><option>Simões Filho – BA</option><option>Candeias – BA (sob consulta)</option><option>Outra localidade (sob consulta)</option></select></div>
+            <div class="field"><label for="p-address">Endereço</label><input id="p-address" type="text"></div>
+          </div>
+          <button class="btn btn-primary" type="submit">Salvar dados</button>
+          <p class="msg" id="profileMsg" role="status" aria-live="polite"></p>
+        </form>
+        <form class="box" id="passForm" novalidate>
+          <h3>Trocar senha</h3>
+          <div class="frow">
+            <div class="field"><label for="pw-current">Senha atual</label><input id="pw-current" type="password" autocomplete="current-password"></div>
+            <div class="field"><label for="pw-new">Nova senha (mín. 8)</label><input id="pw-new" type="password" autocomplete="new-password"></div>
+          </div>
+          <button class="btn" type="submit">Atualizar senha</button>
+          <p class="msg" id="passMsg" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+
+      <!-- Admin demo -->
+      <div data-pane="admin" class="hidden">
+        <h2>Administração (demonstração)</h2>
+        <p class="lead">Visão local do painel administrativo: clientes cadastrados neste navegador, solicitações, chamados, serviços e avisos. Na produção, acesso restrito com permissões e auditoria.</p>
+        <div class="box"><h3>Clientes cadastrados (local)</h3><div id="adminUsers"></div></div>
+        <form class="box" id="adminServiceForm" novalidate>
+          <h3>Registrar serviço contratado</h3>
+          <div class="frow">
+            <div class="field"><label for="as-user">Cliente</label><select id="as-user"></select></div>
+            <div class="field"><label for="as-status">Situação</label><select id="as-status"><option>Ativo</option><option>Instalação agendada</option><option>Em análise de viabilidade</option><option>Suspenso</option><option>Encerrado</option></select></div>
+          </div>
+          <div class="field"><label for="as-name">Serviço</label><input id="as-name" type="text" placeholder="Ex.: Internet residencial / Câmeras CFTV"></div>
+          <button class="btn btn-primary" type="submit">Registrar serviço</button>
+          <p class="msg" id="adminServiceMsg" role="status" aria-live="polite"></p>
+        </form>
+        <div class="box"><h3>Solicitações e chamados (todos)</h3><div id="adminRequests"></div></div>
+        <form class="box" id="adminNoticeForm" novalidate>
+          <h3>Publicar aviso/comunicado</h3>
+          <div class="field"><label for="an-title">Título</label><input id="an-title" type="text" placeholder="Ex.: Manutenção programada"></div>
+          <div class="field"><label for="an-body">Texto</label><textarea id="an-body"></textarea></div>
+          <button class="btn btn-primary" type="submit">Publicar aviso</button>
+          <p class="msg" id="adminNoticeMsg" role="status" aria-live="polite"></p>
+        </form>
+        <div class="box"><h3>Financeiro</h3><div class="empty"><b>Aguardando integração de cobrança</b>Sem provedor conectado, não há faturas/boletos para gerenciar. Ver ARQUITETURA.md.</div></div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>Atlas Conecta — Tecnologia que conecta. Segurança que protege. Soluções para sua região. · Seg–sáb, 8h–15h · (71) 98209-8092 · Protótipo local, não publicado.</footer>
+
+<script>
+(function(){
+"use strict";
+var K={users:"atlas_proto_users",session:"atlas_proto_session",quotes:"atlas_proto_quotes",tickets:"atlas_proto_tickets",notices:"atlas_proto_notices",services:"atlas_proto_services"};
+function load(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
+function save(k,v){localStorage.setItem(k,JSON.stringify(v))}
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,8)}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function fmtDate(iso){try{return new Date(iso).toLocaleString("pt-BR")}catch(e){return iso}}
+async function hash(pw){
+  if(window.crypto&&crypto.subtle){var buf=await crypto.subtle.digest("SHA-256",new TextEncoder().encode("atlas-proto::"+pw));
+    return Array.from(new Uint8Array(buf)).map(function(b){return b.toString(16).padStart(2,"0")}).join("")}
+  var h=0;for(var i=0;i<pw.length;i++){h=(h*31+pw.charCodeAt(i))>>>0}return "fallback-"+h;
+}
+async function seed(){
+  var users=load(K.users,null);
+  if(!users){
+    users=[
+      {id:"u-admin",name:"Administração Atlas",email:"admin@atlasconecta.net.br",phone:"(71) 98209-8092",city:"Camaçari – BA",address:"",role:"admin",passHash:await hash("Atlas@2026"),createdAt:new Date().toISOString()},
+      {id:"u-demo",name:"Cliente Demonstração",email:"cliente@demo.atlas",phone:"",city:"Salvador – BA",address:"",role:"client",passHash:await hash("Cliente@2026"),createdAt:new Date().toISOString()}
+    ];
+    save(K.users,users);
+  }
+  if(!load(K.notices,null)) save(K.notices,[{id:uid(),title:"Bem-vindo à Área do Cliente",body:"Este é um protótipo local para aprovação. Financeiro e faturas aguardam integração com o sistema de cobrança.",createdAt:new Date().toISOString()}]);
+  ["quotes","tickets","services"].forEach(function(k){if(!load(K[k],null))save(K[k],[])});
+}
+function users(){return load(K.users,[])}
+function me(){var s=load(K.session,null);if(!s)return null;return users().find(function(u){return u.id===s.userId})||null}
+function setMsg(id,text,ok){var el=document.getElementById(id);el.textContent=text||"";el.className="msg "+(ok?"ok":"err")}
+function showAuth(which){
+  ["loginForm","registerForm","recoverForm"].forEach(function(id){document.getElementById(id).classList.toggle("hidden",id!==which)});
+}
+document.getElementById("goRegister").addEventListener("click",function(e){e.preventDefault();showAuth("registerForm")});
+document.getElementById("goRecover").addEventListener("click",function(e){e.preventDefault();showAuth("recoverForm")});
+document.querySelectorAll(".backLogin").forEach(function(a){a.addEventListener("click",function(e){e.preventDefault();showAuth("loginForm")})});
+document.getElementById("fillDemo").addEventListener("click",function(){document.getElementById("li-email").value="cliente@demo.atlas";document.getElementById("li-pass").value="Cliente@2026"});
+document.getElementById("fillAdmin").addEventListener("click",function(){document.getElementById("li-email").value="admin@atlasconecta.net.br";document.getElementById("li-pass").value="Atlas@2026"});
+
+document.getElementById("loginForm").addEventListener("submit",async function(e){
+  e.preventDefault();
+  var email=document.getElementById("li-email").value.trim().toLowerCase();
+  var pw=document.getElementById("li-pass").value;
+  var u=users().find(function(x){return x.email.toLowerCase()===email});
+  if(!u||u.passHash!==await hash(pw)){setMsg("loginMsg","Login ou senha inválidos. Confira ou use o primeiro acesso.");return}
+  save(K.session,{userId:u.id,at:new Date().toISOString()});enterApp();
+});
+document.getElementById("registerForm").addEventListener("submit",async function(e){
+  e.preventDefault();
+  var name=document.getElementById("rg-name").value.trim(),email=document.getElementById("rg-email").value.trim().toLowerCase();
+  var pw=document.getElementById("rg-pass").value,pw2=document.getElementById("rg-pass2").value;
+  if(!name||!email){setMsg("registerMsg","Preencha nome e e-mail.");return}
+  if(pw.length<8){setMsg("registerMsg","A senha precisa ter pelo menos 8 caracteres.");return}
+  if(pw!==pw2){setMsg("registerMsg","As senhas não conferem.");return}
+  var list=users();
+  if(list.some(function(x){return x.email.toLowerCase()===email})){setMsg("registerMsg","Este e-mail já está cadastrado. Faça login.");return}
+  var u={id:uid(),name:name,email:email,phone:document.getElementById("rg-phone").value.trim(),city:document.getElementById("rg-city").value,address:"",doc:document.getElementById("rg-doc").value.trim(),role:"client",passHash:await hash(pw),createdAt:new Date().toISOString()};
+  list.push(u);save(K.users,list);save(K.session,{userId:u.id,at:new Date().toISOString()});enterApp();
+});
+var recoverCode=null;
+document.getElementById("rcSend").addEventListener("click",function(){
+  var email=document.getElementById("rc-email").value.trim().toLowerCase();
+  if(!users().some(function(x){return x.email.toLowerCase()===email})){setMsg("recoverMsg","E-mail não encontrado neste protótipo.");return}
+  recoverCode=String(Math.floor(100000+Math.random()*900000));
+  document.getElementById("rcStep2").classList.remove("hidden");
+  setMsg("recoverMsg","Código de demonstração (na produção iria por e-mail/WhatsApp): "+recoverCode,true);
+});
+document.getElementById("recoverForm").addEventListener("submit",async function(e){
+  e.preventDefault();
+  var email=document.getElementById("rc-email").value.trim().toLowerCase();
+  if(document.getElementById("rc-code").value.trim()!==recoverCode){setMsg("recoverMsg","Código incorreto.");return}
+  var pw=document.getElementById("rc-pass").value;
+  if(pw.length<8){setMsg("recoverMsg","A nova senha precisa ter pelo menos 8 caracteres.");return}
+  var list=users(),u=list.find(function(x){return x.email.toLowerCase()===email});
+  u.passHash=await hash(pw);save(K.users,list);recoverCode=null;
+  showAuth("loginForm");setMsg("loginMsg","Senha redefinida. Entre com a nova senha.",true);
+});
+document.getElementById("logoutBtn").addEventListener("click",function(){
+  localStorage.removeItem(K.session);
+  document.getElementById("appView").classList.add("hidden");
+  document.getElementById("authView").classList.remove("hidden");
+  document.getElementById("logoutBtn").classList.add("hidden");
+  showAuth("loginForm");
+});
+function switchTab(tab){
+  document.querySelectorAll("#sideNav button").forEach(function(b){b.classList.toggle("active",b.dataset.tab===tab)});
+  document.querySelectorAll("[data-pane]").forEach(function(p){p.classList.toggle("hidden",p.dataset.pane!==tab)});
+}
+document.querySelectorAll("#sideNav button").forEach(function(b){b.addEventListener("click",function(){switchTab(b.dataset.tab)})});
+document.querySelectorAll("[data-goto]").forEach(function(b){b.addEventListener("click",function(){switchTab(b.dataset.goto)})});
+
+function badge(status){
+  var cls=status==="Concluído"||status==="Ativo"?"done":(status==="Recebido"||status==="Aberto"?"wait":"");
+  return '<span class="badge '+cls+'">'+esc(status)+"</span>";
+}
+function itemHtml(title,sub,status){
+  return '<div class="item"><div><b>'+esc(title)+"</b><small>"+esc(sub)+"</small></div>"+badge(status)+"</div>";
+}
+function render(){
+  var u=me();if(!u)return;
+  document.getElementById("whoName").textContent=u.name;
+  document.getElementById("whoEmail").textContent=u.email;
+  document.getElementById("whoRole").textContent=u.role==="admin"?"Administração":"Cliente";
+  document.getElementById("adminTabBtn").classList.toggle("hidden",u.role!=="admin");
+  document.getElementById("helloTitle").textContent="Olá, "+u.name.split(" ")[0];
+  var services=load(K.services,[]).filter(function(s){return s.userId===u.id});
+  var quotes=load(K.quotes,[]).filter(function(q){return q.userId===u.id});
+  var tickets=load(K.tickets,[]).filter(function(t){return t.userId===u.id});
+  var open=quotes.concat(tickets).filter(function(x){return x.status!=="Concluído"}).length;
+  document.getElementById("stServices").textContent=services.length;
+  document.getElementById("stOpen").textContent=open;
+  var notices=load(K.notices,[]);
+  document.getElementById("noticesList").innerHTML=notices.length?notices.slice().reverse().map(function(n){
+    return itemHtml(n.title,n.body+" · "+fmtDate(n.createdAt),"Aviso")}).join("")
+    :'<div class="empty"><b>Sem avisos no momento</b>Comunicados da Atlas aparecem aqui.</div>';
+  document.getElementById("servicesList").innerHTML=services.length?services.map(function(s){
+    return itemHtml(s.name,"Registrado em "+fmtDate(s.createdAt),s.status)}).join("")
+    :'<div class="empty"><b>Nenhum serviço contratado registrado</b>Quando a Atlas registrar seu plano/serviço, ele aparece aqui com a situação. Quer contratar? Solicite um orçamento.</div>';
+  var hist=quotes.map(function(q){return{title:"Orçamento: "+q.service,sub:q.city+" · "+fmtDate(q.createdAt),status:q.status,at:q.createdAt}})
+    .concat(tickets.map(function(t){return{title:"Suporte: "+t.type,sub:fmtDate(t.createdAt),status:t.status,at:t.createdAt}}))
+    .sort(function(a,b){return b.at.localeCompare(a.at)});
+  document.getElementById("historyList").innerHTML=hist.length?hist.map(function(h){return itemHtml(h.title,h.sub,h.status)}).join("")
+    :'<div class="empty"><b>Nenhuma solicitação ainda</b>Seus orçamentos e chamados ficam registrados aqui.</div>';
+  document.getElementById("quotesList").innerHTML=quotes.length?quotes.slice().reverse().map(function(q){
+    return itemHtml(q.service,q.city+" · "+q.address+" · "+fmtDate(q.createdAt),q.status)}).join("")
+    :'<div class="empty"><b>Nenhum orçamento solicitado</b>Use o formulário acima.</div>';
+  document.getElementById("ticketsList").innerHTML=tickets.length?tickets.slice().reverse().map(function(t){
+    return itemHtml(t.type,"Prioridade "+t.priority+" · "+fmtDate(t.createdAt)+" · "+t.desc,t.status)}).join("")
+    :'<div class="empty"><b>Nenhum chamado aberto</b>Use o formulário acima se precisar de suporte.</div>';
+  document.getElementById("p-name").value=u.name;document.getElementById("p-email").value=u.email;
+  document.getElementById("p-phone").value=u.phone||"";document.getElementById("p-city").value=u.city||"Camaçari – BA";
+  document.getElementById("p-address").value=u.address||"";
+  if(u.role==="admin")renderAdmin();
+}
+function renderAdmin(){
+  var list=users();
+  document.getElementById("adminUsers").innerHTML="<table><tr><th>Nome</th><th>E-mail</th><th>Cidade</th><th>Perfil</th></tr>"+
+    list.map(function(x){return"<tr><td>"+esc(x.name)+"</td><td>"+esc(x.email)+"</td><td>"+esc(x.city||"—")+"</td><td>"+esc(x.role)+"</td></tr>"}).join("")+"</table>";
+  document.getElementById("as-user").innerHTML=list.filter(function(x){return x.role==="client"})
+    .map(function(x){return'<option value="'+esc(x.id)+'">'+esc(x.name)+" ("+esc(x.email)+")</option>"}).join("");
+  var all=load(K.quotes,[]).map(function(q){return{kind:"Orçamento",id:q.id,title:q.service,userId:q.userId,status:q.status,at:q.createdAt}})
+    .concat(load(K.tickets,[]).map(function(t){return{kind:"Suporte",id:t.id,title:t.type,userId:t.userId,status:t.status,at:t.createdAt}}))
+    .sort(function(a,b){return b.at.localeCompare(a.at)});
+  document.getElementById("adminRequests").innerHTML=all.length?all.map(function(r){
+    var owner=(list.find(function(x){return x.id===r.userId})||{}).name||"—";
+    return '<div class="item"><div><b>'+esc(r.kind)+": "+esc(r.title)+"</b><small>"+esc(owner)+" · "+fmtDate(r.at)+'</small></div>'+
+      '<span style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">'+badge(r.status)+
+      '<select data-req-kind="'+esc(r.kind)+'" data-req-id="'+esc(r.id)+'" aria-label="Alterar status">'+
+      ["Recebido","Aberto","Em análise","Em atendimento","Concluído"].map(function(s){return'<option'+(s===r.status?" selected":"")+">"+s+"</option>"}).join("")+
+      "</select></span></div>"}).join("")
+    :'<div class="empty"><b>Nenhuma solicitação</b>Orçamentos e chamados dos clientes aparecem aqui.</div>';
+  document.querySelectorAll("[data-req-id]").forEach(function(sel){
+    sel.addEventListener("change",function(){
+      var key=sel.dataset.reqKind==="Orçamento"?K.quotes:K.tickets;
+      var arr=load(key,[]),it=arr.find(function(x){return x.id===sel.dataset.reqId});
+      if(it){it.status=sel.value;save(key,arr);render()}
+    });
+  });
+}
+document.getElementById("quoteForm").addEventListener("submit",function(e){
+  e.preventDefault();var u=me();if(!u)return;
+  var address=document.getElementById("q-address").value.trim(),desc=document.getElementById("q-desc").value.trim();
+  if(!address||!desc){setMsg("quoteMsg","Preencha endereço/bairro e a descrição.");return}
+  var arr=load(K.quotes,[]);
+  arr.push({id:uid(),userId:u.id,service:document.getElementById("q-service").value,city:document.getElementById("q-city").value,address:address,desc:desc,status:"Recebido",createdAt:new Date().toISOString()});
+  save(K.quotes,arr);e.target.reset();setMsg("quoteMsg","Solicitação enviada (protótipo local). Acompanhe o andamento abaixo.",true);render();
+});
+document.getElementById("ticketForm").addEventListener("submit",function(e){
+  e.preventDefault();var u=me();if(!u)return;
+  var desc=document.getElementById("t-desc").value.trim();
+  if(!desc){setMsg("ticketMsg","Descreva o problema.");return}
+  var arr=load(K.tickets,[]);
+  arr.push({id:uid(),userId:u.id,type:document.getElementById("t-type").value,priority:document.getElementById("t-priority").value,desc:desc,status:"Aberto",createdAt:new Date().toISOString()});
+  save(K.tickets,arr);e.target.reset();setMsg("ticketMsg","Chamado aberto (protótipo local). Acompanhe abaixo.",true);render();
+});
+document.getElementById("profileForm").addEventListener("submit",function(e){
+  e.preventDefault();var u=me();if(!u)return;
+  var list=users(),x=list.find(function(y){return y.id===u.id});
+  x.name=document.getElementById("p-name").value.trim()||x.name;
+  x.phone=document.getElementById("p-phone").value.trim();
+  x.city=document.getElementById("p-city").value;
+  x.address=document.getElementById("p-address").value.trim();
+  save(K.users,list);setMsg("profileMsg","Dados salvos neste navegador.",true);render();
+});
+document.getElementById("passForm").addEventListener("submit",async function(e){
+  e.preventDefault();var u=me();if(!u)return;
+  if(u.passHash!==await hash(document.getElementById("pw-current").value)){setMsg("passMsg","Senha atual incorreta.");return}
+  var pw=document.getElementById("pw-new").value;
+  if(pw.length<8){setMsg("passMsg","A nova senha precisa ter pelo menos 8 caracteres.");return}
+  var list=users(),x=list.find(function(y){return y.id===u.id});
+  x.passHash=await hash(pw);save(K.users,list);e.target.reset();setMsg("passMsg","Senha atualizada.",true);
+});
+document.getElementById("adminServiceForm").addEventListener("submit",function(e){
+  e.preventDefault();
+  var userId=document.getElementById("as-user").value,name=document.getElementById("as-name").value.trim();
+  if(!userId||!name){setMsg("adminServiceMsg","Escolha o cliente e informe o serviço.");return}
+  var arr=load(K.services,[]);
+  arr.push({id:uid(),userId:userId,name:name,status:document.getElementById("as-status").value,createdAt:new Date().toISOString()});
+  save(K.services,arr);document.getElementById("as-name").value="";
+  setMsg("adminServiceMsg","Serviço registrado. O cliente já vê no painel dele.",true);render();
+});
+document.getElementById("adminNoticeForm").addEventListener("submit",function(e){
+  e.preventDefault();
+  var title=document.getElementById("an-title").value.trim(),body=document.getElementById("an-body").value.trim();
+  if(!title||!body){setMsg("adminNoticeMsg","Preencha título e texto.");return}
+  var arr=load(K.notices,[]);arr.push({id:uid(),title:title,body:body,createdAt:new Date().toISOString()});
+  save(K.notices,arr);e.target.reset();setMsg("adminNoticeMsg","Aviso publicado para os clientes (demo).",true);render();
+});
+function enterApp(){
+  document.getElementById("authView").classList.add("hidden");
+  document.getElementById("appView").classList.remove("hidden");
+  document.getElementById("logoutBtn").classList.remove("hidden");
+  switchTab("painel");render();
+}
+seed().then(function(){if(me())enterApp()});
+})();
+</script>
+</body>
+</html>
