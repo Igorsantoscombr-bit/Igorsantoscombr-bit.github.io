@@ -33,7 +33,6 @@ background:linear-gradient(180deg,#52647d,#1a2d49 20%,#07172f 52%,#253b5b 80%,#7
 .btn-primary{border-color:#9cecff;background:linear-gradient(180deg,#a7f1ff,#168dff 20%,#0054bd 52%,#07316d 80%,#00bfff)}
 .btn[disabled]{opacity:.45;cursor:not-allowed;filter:grayscale(.4)}
 .btn-small{min-height:40px;padding:8px 16px;font-size:.88rem}
-.demo-banner{background:rgba(255,190,60,.12);border-bottom:1px solid rgba(255,190,60,.4);color:#ffe1a1;font-size:.88rem;font-weight:700;text-align:center;padding:9px 16px}
 main{padding:44px 0 70px}
 .auth-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:start}
 .kicker{display:inline-flex;align-items:center;gap:10px;font-size:.78rem;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:var(--cyan);margin-bottom:14px}
@@ -109,8 +108,6 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:#6f87ab;font-size:.
     </span>
   </div>
 </header>
-<div class="demo-banner">Financeiro em implantação — faturas e boletos ainda não estão disponíveis aqui. Orçamentos e suporte são enviados pelo WhatsApp.</div>
-
 <main class="wrap">
   <!-- ===== AUTENTICAÇÃO ===== -->
   <section id="authView" class="auth-grid">
@@ -120,7 +117,7 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:#6f87ab;font-size:.
       <p>Internet e conectividade, câmeras e segurança eletrônica e instalações e serviços elétricos — soluções para residências e empresas em Camaçari, Salvador, Lauro de Freitas e Simões Filho. Candeias e outras localidades, sob consulta.</p>
       <div class="feats">
         <div class="feat"><div><b>Painel do cliente</b><p>Serviços contratados, situação, avisos e histórico de solicitações.</p></div></div>
-        <div class="feat"><div><b>Financeiro</b><p>Faturas, boletos e 2ª via quando a integração com o sistema de cobrança estiver ativa.</p></div></div>
+        <div class="feat"><div><b>Financeiro</b><p>Faturas, boletos e 2ª via da sua conta.</p></div></div>
         <div class="feat"><div><b>Orçamento e suporte</b><p>Solicite orçamento e abra chamado técnico acompanhando o andamento.</p></div></div>
       </div>
       <p style="margin-top:22px"><strong>Horário de atendimento:</strong> segunda a sábado, das 8h às 15h.</p>
@@ -204,7 +201,7 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:#6f87ab;font-size:.
         <div class="stats">
           <div class="stat"><b id="stServices">0</b><span>Serviços contratados</span></div>
           <div class="stat"><b id="stOpen">0</b><span>Solicitações em andamento</span></div>
-          <div class="stat"><b><em>—</em></b><span>Faturas (aguardando integração)</span></div>
+          <div class="stat"><b><em>—</em></b><span>Faturas</span></div>
         </div>
         <div class="box"><h3>Avisos e comunicados</h3><div id="noticesList"></div></div>
         <div class="box"><h3>Meus serviços</h3><div id="servicesList"></div></div>
@@ -331,7 +328,7 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:#6f87ab;font-size:.
     </div>
   </section>
 </main>
-<footer>Atlas Conecta — Tecnologia que conecta. Segurança que protege. Soluções para sua região. · Seg–sáb, 8h–15h · (71) 98209-8092 · Financeiro em implantação.</footer>
+<footer>Atlas Conecta — Tecnologia que conecta. Segurança que protege. Soluções para sua região. · Seg–sáb, 8h–15h · (71) 98209-8092</footer>
 
 <script>
 (function(){
@@ -359,7 +356,7 @@ async function seed(){
     var sess=load(K.session,null);
     if(sess&&demoIds[sess.userId]) localStorage.removeItem(K.session);
   }
-  if(!load(K.notices,null)) save(K.notices,[{id:uid(),title:"Bem-vindo à Área do Cliente",body:"Este é um protótipo local para aprovação. Financeiro e faturas aguardam integração com o sistema de cobrança.",createdAt:new Date().toISOString()}]);
+  if(!load(K.notices,null)) save(K.notices,[{id:uid(),title:"Bem-vindo à Área do Cliente",body:"Aqui você acompanha seus serviços, solicita orçamento e abre chamado de suporte.",createdAt:new Date().toISOString()}]);
   ["quotes","tickets","services"].forEach(function(k){if(!load(K[k],null))save(K[k],[])});
 }
 function users(){return load(K.users,[])}
