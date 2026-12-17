@@ -6,6 +6,7 @@
 <meta name="color-scheme" content="dark">
 <meta name="robots" content="noindex, nofollow">
 <title>Área do Cliente | Atlas Conecta</title>
+<!-- PRÉVIA ETAPA 1 (Supabase) — NÃO PUBLICADA. Publicar só após aprovação e após rodar supabase-etapa1.sql. -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,700;0,800;0,900;1,800;1,900&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -55,8 +56,6 @@ main{padding:44px 0 70px}
 .msg{margin-top:14px;font-weight:700;font-size:.93rem;min-height:1.4em}
 .msg.err{color:#ff9d9d}.msg.ok{color:#5ff2b0}
 .auth-links{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:18px;font-size:.92rem;font-weight:700}
-.demo-box{margin-top:22px;border:1px dashed rgba(255,190,60,.55);border-radius:14px;padding:16px;background:rgba(255,190,60,.07);font-size:.9rem;color:#ffe9bd}
-.demo-box code{color:#fff;font-weight:800}
 .hidden{display:none!important}
 /* App */
 .app-grid{display:grid;grid-template-columns:250px 1fr;gap:26px;align-items:start}
@@ -141,7 +140,7 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:#6f87ab;font-size:.
       <!-- Primeiro acesso / cadastro -->
       <form class="card hidden" id="registerForm" novalidate>
         <h2>Primeiro acesso</h2>
-        <p class="sub">Crie sua conta de demonstração. Na produção, o cadastro é validado pela Atlas e cada cliente vê somente os próprios dados.</p>
+        <p class="sub">Crie sua conta. Cada cliente vê somente os próprios dados.</p>
         <div class="field"><label for="rg-name">Nome completo *</label><input id="rg-name" type="text" autocomplete="name" required></div>
         <div class="frow">
           <div class="field"><label for="rg-email">E-mail (login) *</label><input id="rg-email" type="email" autocomplete="email" required></div>
@@ -150,13 +149,13 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:#6f87ab;font-size:.
         <div class="frow">
           <div class="field"><label for="rg-city">Cidade</label>
             <select id="rg-city"><option>Camaçari – BA</option><option>Salvador – BA</option><option>Lauro de Freitas – BA</option><option>Simões Filho – BA</option><option>Candeias – BA (sob consulta)</option><option>Outra localidade (sob consulta)</option></select></div>
-          <div class="field"><label for="rg-doc">CPF/CNPJ (opcional na demo)</label><input id="rg-doc" type="text" inputmode="numeric" placeholder="Não informe documento real no protótipo"></div>
+          <div class="field"><label for="rg-doc">CPF/CNPJ (opcional)</label><input id="rg-doc" type="text" inputmode="numeric" placeholder="Somente se a Atlas solicitar"></div>
         </div>
         <div class="frow">
           <div class="field"><label for="rg-pass">Senha * (mín. 8)</label><input id="rg-pass" type="password" autocomplete="new-password" required></div>
           <div class="field"><label for="rg-pass2">Confirmar senha *</label><input id="rg-pass2" type="password" autocomplete="new-password" required></div>
         </div>
-        <button class="btn btn-primary" type="submit" style="width:100%">Criar conta e entrar</button>
+        <button class="btn btn-primary" type="submit" style="width:100%">Criar conta</button>
         <p class="msg" id="registerMsg" role="status" aria-live="polite"></p>
         <div class="auth-links"><a href="#" class="backLogin">← Já tenho conta</a></div>
       </form>
@@ -164,11 +163,10 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:#6f87ab;font-size:.
       <!-- Recuperação -->
       <form class="card hidden" id="recoverForm" novalidate>
         <h2>Recuperar senha</h2>
-        <p class="sub">Na produção, você recebe um link seguro por e-mail/WhatsApp. Neste protótipo local, gere um código de demonstração e defina a nova senha aqui mesmo.</p>
+        <p class="sub">Informe seu e-mail e enviaremos um link seguro para você definir uma nova senha.</p>
         <div class="field"><label for="rc-email">E-mail cadastrado</label><input id="rc-email" type="email" autocomplete="email" required></div>
-        <button class="btn" type="button" id="rcSend" style="width:100%">Gerar código de demonstração</button>
+        <button class="btn" type="button" id="rcSend" style="width:100%">Enviar link de recuperação</button>
         <div id="rcStep2" class="hidden" style="margin-top:16px">
-          <div class="field"><label for="rc-code">Código recebido</label><input id="rc-code" type="text" inputmode="numeric" placeholder="6 dígitos"></div>
           <div class="field"><label for="rc-pass">Nova senha (mín. 8)</label><input id="rc-pass" type="password" autocomplete="new-password"></div>
           <button class="btn btn-primary" type="submit" style="width:100%">Redefinir senha</button>
         </div>
@@ -188,7 +186,7 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:#6f87ab;font-size:.
         <button type="button" data-tab="orcamento">Solicitar orçamento</button>
         <button type="button" data-tab="suporte">Suporte técnico</button>
         <button type="button" data-tab="cadastro">Meu cadastro</button>
-        <button type="button" data-tab="admin" id="adminTabBtn" class="hidden">Administração (demo)</button>
+        <button type="button" data-tab="admin" id="adminTabBtn" class="hidden">Administração</button>
       </nav>
       <p style="margin-top:18px;font-size:.86rem;color:var(--muted)">Atendimento<br><strong style="color:#fff">Seg–sáb, 8h–15h</strong><br><a href="https://wa.me/5571982098092" target="_blank" rel="noopener">WhatsApp (71) 98209-8092</a></p>
     </aside>
@@ -274,7 +272,7 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:#6f87ab;font-size:.
       <!-- Cadastro -->
       <div data-pane="cadastro" class="hidden">
         <h2>Meu cadastro</h2>
-        <p class="lead">Consulte e atualize seus dados. Na produção, alterações sensíveis podem exigir confirmação da Atlas (LGPD).</p>
+        <p class="lead">Consulte e atualize seus dados. Alterações sensíveis podem exigir confirmação da Atlas (LGPD).</p>
         <form class="box" id="profileForm" novalidate>
           <div class="field"><label for="p-name">Nome completo</label><input id="p-name" type="text"></div>
           <div class="frow">
@@ -292,7 +290,6 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:#6f87ab;font-size:.
         <form class="box" id="passForm" novalidate>
           <h3>Trocar senha</h3>
           <div class="frow">
-            <div class="field"><label for="pw-current">Senha atual</label><input id="pw-current" type="password" autocomplete="current-password"></div>
             <div class="field"><label for="pw-new">Nova senha (mín. 8)</label><input id="pw-new" type="password" autocomplete="new-password"></div>
           </div>
           <button class="btn" type="submit">Atualizar senha</button>
@@ -300,11 +297,11 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:#6f87ab;font-size:.
         </form>
       </div>
 
-      <!-- Admin demo -->
+      <!-- Administração (só is_admin) -->
       <div data-pane="admin" class="hidden">
-        <h2>Administração (demonstração)</h2>
-        <p class="lead">Visão local do painel administrativo: clientes cadastrados neste navegador, solicitações, chamados, serviços e avisos. Na produção, acesso restrito com permissões e auditoria.</p>
-        <div class="box"><h3>Clientes cadastrados (local)</h3><div id="adminUsers"></div></div>
+        <h2>Administração</h2>
+        <p class="lead">Clientes cadastrados, solicitações, chamados, serviços e avisos. Acesso restrito a administradores.</p>
+        <div class="box"><h3>Clientes cadastrados</h3><div id="adminUsers"></div></div>
         <form class="box" id="adminServiceForm" novalidate>
           <h3>Registrar serviço contratado</h3>
           <div class="frow">
@@ -323,231 +320,487 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:#6f87ab;font-size:.
           <button class="btn btn-primary" type="submit">Publicar aviso</button>
           <p class="msg" id="adminNoticeMsg" role="status" aria-live="polite"></p>
         </form>
-        <div class="box"><h3>Financeiro</h3><div class="empty"><b>Aguardando integração de cobrança</b>Sem provedor conectado, não há faturas/boletos para gerenciar. Ver ARQUITETURA.md.</div></div>
+        <div class="box"><h3>Financeiro</h3><div class="empty"><b>Aguardando integração de cobrança</b>Sem provedor conectado, não há faturas/boletos para gerenciar.</div></div>
       </div>
     </div>
   </section>
 </main>
 <footer>Atlas Conecta — Tecnologia que conecta. Segurança que protege. Soluções para sua região. · Seg–sáb, 8h–15h · (71) 98209-8092</footer>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 (function(){
 "use strict";
-var K={users:"atlas_proto_users",session:"atlas_proto_session",quotes:"atlas_proto_quotes",tickets:"atlas_proto_tickets",notices:"atlas_proto_notices",services:"atlas_proto_services"};
-function load(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
-function save(k,v){localStorage.setItem(k,JSON.stringify(v))}
-function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,8)}
-function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
-function fmtDate(iso){try{return new Date(iso).toLocaleString("pt-BR")}catch(e){return iso}}
-function openWhats(lines){window.open("https://wa.me/5571982098092?text="+encodeURIComponent(lines.filter(Boolean).join("\n")),"_blank","noopener")}
-function clientLines(u){return["Nome: "+u.name,"E-mail: "+u.email,u.phone?"WhatsApp do cliente: "+u.phone:"","Cidade do cadastro: "+(u.city||"—"),u.address?"Endereço do cadastro: "+u.address:""]}
-async function hash(pw){
-  if(window.crypto&&crypto.subtle){var buf=await crypto.subtle.digest("SHA-256",new TextEncoder().encode("atlas-proto::"+pw));
-    return Array.from(new Uint8Array(buf)).map(function(b){return b.toString(16).padStart(2,"0")}).join("")}
-  var h=0;for(var i=0;i<pw.length;i++){h=(h*31+pw.charCodeAt(i))>>>0}return "fallback-"+h;
-}
-async function seed(){
-  var users=load(K.users,[]);
-  // Remove contas de demonstração que versões anteriores possam ter salvo neste navegador.
-  var demoIds={"u-admin":1,"u-demo":1};
-  var cleaned=users.filter(function(u){return !demoIds[u.id]});
-  if(cleaned.length!==users.length){
-    save(K.users,cleaned);
-    var sess=load(K.session,null);
-    if(sess&&demoIds[sess.userId]) localStorage.removeItem(K.session);
-  }
-  if(!load(K.notices,null)) save(K.notices,[{id:uid(),title:"Bem-vindo à Área do Cliente",body:"Aqui você acompanha seus serviços, solicita orçamento e abre chamado de suporte.",createdAt:new Date().toISOString()}]);
-  ["quotes","tickets","services"].forEach(function(k){if(!load(K[k],null))save(K[k],[])});
-}
-function users(){return load(K.users,[])}
-function me(){var s=load(K.session,null);if(!s)return null;return users().find(function(u){return u.id===s.userId})||null}
-function setMsg(id,text,ok){var el=document.getElementById(id);el.textContent=text||"";el.className="msg "+(ok?"ok":"err")}
-function showAuth(which){
-  ["loginForm","registerForm","recoverForm"].forEach(function(id){document.getElementById(id).classList.toggle("hidden",id!==which)});
-}
-document.getElementById("goRegister").addEventListener("click",function(e){e.preventDefault();showAuth("registerForm")});
-document.getElementById("goRecover").addEventListener("click",function(e){e.preventDefault();showAuth("recoverForm")});
-document.querySelectorAll(".backLogin").forEach(function(a){a.addEventListener("click",function(e){e.preventDefault();showAuth("loginForm")})});
+/* PRÉVIA ETAPA 1 — Supabase Auth + banco real. NÃO PUBLICADA.
+   A chave abaixo é a publishable (pública por design); a proteção dos dados
+   vem das políticas RLS em supabase-etapa1.sql. Nunca colocar service_role aqui. */
+var SUPABASE_URL="https://bntxyhsstystrlnqgvhz.supabase.co";
+var SUPABASE_PUBLISHABLE_KEY="sb_publishable_ULyFm2pKe3jPlmv-VtROlg_lQztAf1z";
+var WHATS="5571982098092";
 
-document.getElementById("loginForm").addEventListener("submit",async function(e){
-  e.preventDefault();
-  var email=document.getElementById("li-email").value.trim().toLowerCase();
-  var pw=document.getElementById("li-pass").value;
-  var u=users().find(function(x){return x.email.toLowerCase()===email});
-  if(!u||u.passHash!==await hash(pw)){setMsg("loginMsg","Login ou senha inválidos. Confira ou use o primeiro acesso.");return}
-  save(K.session,{userId:u.id,at:new Date().toISOString()});enterApp();
+var sb=null, currentUser=null, currentProfile=null, recoveryMode=false;
+var cache={profiles:[],orcamentos:[],chamados:[],servicos:[],avisos:[]};
+
+function $(id){return document.getElementById(id)}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function fmtDate(iso){try{return new Date(iso).toLocaleString("pt-BR")}catch(e){return iso||""}}
+function setMsg(id,text,ok){var el=$(id);if(!el)return;el.textContent=text||"";el.className="msg "+(ok?"ok":"err")}
+function busy(form,on){if(!form)return;form.querySelectorAll("button[type=submit]").forEach(function(b){b.disabled=!!on})}
+
+var STATUS_LABEL={recebido:"Recebido",aberto:"Aberto",em_analise:"Em análise",
+  em_atendimento:"Em atendimento",concluido:"Concluído",cancelado:"Cancelado",
+  ativo:"Ativo",instalacao_agendada:"Instalação agendada",
+  em_analise_viabilidade:"Em análise de viabilidade",suspenso:"Suspenso",encerrado:"Encerrado"};
+var PRIORITY_LABEL={baixa:"Baixa",normal:"Normal",alta:"Alta"};
+function statusLabel(s){return STATUS_LABEL[s]||s||"—"}
+
+function clientLines(p){
+  return ["Nome: "+(p.nome_completo||"—"),"E-mail: "+p.email,
+    p.whatsapp?"WhatsApp do cliente: "+p.whatsapp:"",
+    "Cidade do cadastro: "+(p.cidade||"—"),
+    p.endereco?"Endereço do cadastro: "+p.endereco:""];
+}
+function whatsUrl(lines){
+  return "https://wa.me/"+WHATS+"?text="+encodeURIComponent(lines.filter(Boolean).join("\n"));
+}
+
+function showAuth(which){
+  ["loginForm","registerForm","recoverForm"].forEach(function(id){
+    $(id).classList.toggle("hidden",id!==which);
+  });
+}
+$("goRegister").addEventListener("click",function(e){e.preventDefault();showAuth("registerForm")});
+$("goRecover").addEventListener("click",function(e){e.preventDefault();showAuth("recoverForm")});
+document.querySelectorAll(".backLogin").forEach(function(a){
+  a.addEventListener("click",function(e){e.preventDefault();showAuth("loginForm")});
 });
-document.getElementById("registerForm").addEventListener("submit",async function(e){
-  e.preventDefault();
-  var name=document.getElementById("rg-name").value.trim(),email=document.getElementById("rg-email").value.trim().toLowerCase();
-  var pw=document.getElementById("rg-pass").value,pw2=document.getElementById("rg-pass2").value;
-  if(!name||!email){setMsg("registerMsg","Preencha nome e e-mail.");return}
-  if(pw.length<8){setMsg("registerMsg","A senha precisa ter pelo menos 8 caracteres.");return}
-  if(pw!==pw2){setMsg("registerMsg","As senhas não conferem.");return}
-  var list=users();
-  if(list.some(function(x){return x.email.toLowerCase()===email})){setMsg("registerMsg","Este e-mail já está cadastrado. Faça login.");return}
-  var u={id:uid(),name:name,email:email,phone:document.getElementById("rg-phone").value.trim(),city:document.getElementById("rg-city").value,address:"",doc:document.getElementById("rg-doc").value.trim(),role:"client",passHash:await hash(pw),createdAt:new Date().toISOString()};
-  list.push(u);save(K.users,list);save(K.session,{userId:u.id,at:new Date().toISOString()});enterApp();
-});
-var recoverCode=null;
-document.getElementById("rcSend").addEventListener("click",function(){
-  var email=document.getElementById("rc-email").value.trim().toLowerCase();
-  if(!users().some(function(x){return x.email.toLowerCase()===email})){setMsg("recoverMsg","E-mail não encontrado neste protótipo.");return}
-  recoverCode=String(Math.floor(100000+Math.random()*900000));
-  document.getElementById("rcStep2").classList.remove("hidden");
-  setMsg("recoverMsg","Código de demonstração (na produção iria por e-mail/WhatsApp): "+recoverCode,true);
-});
-document.getElementById("recoverForm").addEventListener("submit",async function(e){
-  e.preventDefault();
-  var email=document.getElementById("rc-email").value.trim().toLowerCase();
-  if(document.getElementById("rc-code").value.trim()!==recoverCode){setMsg("recoverMsg","Código incorreto.");return}
-  var pw=document.getElementById("rc-pass").value;
-  if(pw.length<8){setMsg("recoverMsg","A nova senha precisa ter pelo menos 8 caracteres.");return}
-  var list=users(),u=list.find(function(x){return x.email.toLowerCase()===email});
-  u.passHash=await hash(pw);save(K.users,list);recoverCode=null;
-  showAuth("loginForm");setMsg("loginMsg","Senha redefinida. Entre com a nova senha.",true);
-});
-document.getElementById("logoutBtn").addEventListener("click",function(){
-  localStorage.removeItem(K.session);
-  document.getElementById("appView").classList.add("hidden");
-  document.getElementById("authView").classList.remove("hidden");
-  document.getElementById("logoutBtn").classList.add("hidden");
-  showAuth("loginForm");
-});
+
 function switchTab(tab){
   document.querySelectorAll("#sideNav button").forEach(function(b){b.classList.toggle("active",b.dataset.tab===tab)});
   document.querySelectorAll("[data-pane]").forEach(function(p){p.classList.toggle("hidden",p.dataset.pane!==tab)});
 }
-document.querySelectorAll("#sideNav button").forEach(function(b){b.addEventListener("click",function(){switchTab(b.dataset.tab)})});
-document.querySelectorAll("[data-goto]").forEach(function(b){b.addEventListener("click",function(){switchTab(b.dataset.goto)})});
+document.querySelectorAll("#sideNav button").forEach(function(b){
+  b.addEventListener("click",function(){switchTab(b.dataset.tab)});
+});
+document.querySelectorAll("[data-goto]").forEach(function(b){
+  b.addEventListener("click",function(){switchTab(b.dataset.goto)});
+});
 
 function badge(status){
-  var cls=status==="Concluído"||status==="Ativo"?"done":(status==="Recebido"||status==="Aberto"?"wait":"");
-  return '<span class="badge '+cls+'">'+esc(status)+"</span>";
+  var cls=(status==="concluido"||status==="ativo")?"done":
+          (status==="recebido"||status==="aberto")?"wait":"";
+  return '<span class="badge '+cls+'">'+esc(statusLabel(status))+"</span>";
 }
 function itemHtml(title,sub,status){
   return '<div class="item"><div><b>'+esc(title)+"</b><small>"+esc(sub)+"</small></div>"+badge(status)+"</div>";
 }
-function render(){
-  var u=me();if(!u)return;
-  document.getElementById("whoName").textContent=u.name;
-  document.getElementById("whoEmail").textContent=u.email;
-  document.getElementById("whoRole").textContent=u.role==="admin"?"Administração":"Cliente";
-  document.getElementById("adminTabBtn").classList.toggle("hidden",u.role!=="admin");
-  document.getElementById("helloTitle").textContent="Olá, "+u.name.split(" ")[0];
-  var services=load(K.services,[]).filter(function(s){return s.userId===u.id});
-  var quotes=load(K.quotes,[]).filter(function(q){return q.userId===u.id});
-  var tickets=load(K.tickets,[]).filter(function(t){return t.userId===u.id});
-  var open=quotes.concat(tickets).filter(function(x){return x.status!=="Concluído"}).length;
-  document.getElementById("stServices").textContent=services.length;
-  document.getElementById("stOpen").textContent=open;
-  var notices=load(K.notices,[]);
-  document.getElementById("noticesList").innerHTML=notices.length?notices.slice().reverse().map(function(n){
-    return itemHtml(n.title,n.body+" · "+fmtDate(n.createdAt),"Aviso")}).join("")
-    :'<div class="empty"><b>Sem avisos no momento</b>Comunicados da Atlas aparecem aqui.</div>';
-  document.getElementById("servicesList").innerHTML=services.length?services.map(function(s){
-    return itemHtml(s.name,"Registrado em "+fmtDate(s.createdAt),s.status)}).join("")
-    :'<div class="empty"><b>Nenhum serviço contratado registrado</b>Quando a Atlas registrar seu plano/serviço, ele aparece aqui com a situação. Quer contratar? Solicite um orçamento.</div>';
-  var hist=quotes.map(function(q){return{title:"Orçamento: "+q.service,sub:q.city+" · "+fmtDate(q.createdAt),status:q.status,at:q.createdAt}})
-    .concat(tickets.map(function(t){return{title:"Suporte: "+t.type,sub:fmtDate(t.createdAt),status:t.status,at:t.createdAt}}))
-    .sort(function(a,b){return b.at.localeCompare(a.at)});
-  document.getElementById("historyList").innerHTML=hist.length?hist.map(function(h){return itemHtml(h.title,h.sub,h.status)}).join("")
-    :'<div class="empty"><b>Nenhuma solicitação ainda</b>Seus orçamentos e chamados ficam registrados aqui.</div>';
-  document.getElementById("quotesList").innerHTML=quotes.length?quotes.slice().reverse().map(function(q){
-    return itemHtml(q.service,q.city+" · "+q.address+" · "+fmtDate(q.createdAt),q.status)}).join("")
-    :'<div class="empty"><b>Nenhum orçamento solicitado</b>Use o formulário acima.</div>';
-  document.getElementById("ticketsList").innerHTML=tickets.length?tickets.slice().reverse().map(function(t){
-    return itemHtml(t.type,"Prioridade "+t.priority+" · "+fmtDate(t.createdAt)+" · "+t.desc,t.status)}).join("")
-    :'<div class="empty"><b>Nenhum chamado aberto</b>Use o formulário acima se precisar de suporte.</div>';
-  document.getElementById("p-name").value=u.name;document.getElementById("p-email").value=u.email;
-  document.getElementById("p-phone").value=u.phone||"";document.getElementById("p-city").value=u.city||"Camaçari – BA";
-  document.getElementById("p-address").value=u.address||"";
-  if(u.role==="admin")renderAdmin();
+function emptyHtml(title,sub){
+  return '<div class="empty"><b>'+esc(title)+"</b>"+esc(sub)+"</div>";
 }
+
+/* ---------------- dados ---------------- */
+async function loadProfile(){
+  var r=await sb.from("profiles").select("*").eq("id",currentUser.id).maybeSingle();
+  if(r.error)throw r.error;
+  if(r.data){currentProfile=r.data;return}
+  /* Conta criada antes do trigger existir: cria o próprio perfil (sem admin). */
+  var meta=currentUser.user_metadata||{};
+  var ins=await sb.from("profiles").insert({
+    id:currentUser.id,email:currentUser.email||"",
+    nome_completo:meta.nome_completo||"",whatsapp:meta.whatsapp||null,
+    cidade:meta.cidade||null,documento:meta.documento||null,is_admin:false
+  }).select("*").single();
+  if(ins.error)throw ins.error;
+  currentProfile=ins.data;
+}
+
+async function loadData(){
+  var isAdmin=!!currentProfile.is_admin;
+  var queries=[
+    sb.from("avisos").select("*").order("created_at",{ascending:false}),
+    sb.from("servicos").select("*").order("created_at",{ascending:false}),
+    sb.from("orcamentos").select("*").order("created_at",{ascending:false}),
+    sb.from("chamados").select("*").order("created_at",{ascending:false})
+  ];
+  if(isAdmin)queries.push(sb.from("profiles").select("*").order("created_at",{ascending:true}));
+  var res=await Promise.all(queries);
+  for(var i=0;i<res.length;i++){if(res[i].error)throw res[i].error}
+  cache.avisos=res[0].data||[];cache.servicos=res[1].data||[];
+  cache.orcamentos=res[2].data||[];cache.chamados=res[3].data||[];
+  cache.profiles=isAdmin?(res[4].data||[]):[currentProfile];
+  /* RLS já limita cliente ao que é dele; o filtro abaixo é só apresentação
+     (admin também tem o painel pessoal dele). */
+  render();
+}
+
+function render(){
+  var p=currentProfile;if(!p)return;
+  var mine=function(x){return x.cliente_id===p.id};
+  var servicos=cache.servicos.filter(mine);
+  var orcamentos=cache.orcamentos.filter(mine);
+  var chamados=cache.chamados.filter(mine);
+
+  $("whoName").textContent=p.nome_completo||p.email;
+  $("whoEmail").textContent=p.email;
+  $("whoRole").textContent=p.is_admin?"Administração":"Cliente";
+  $("adminTabBtn").classList.toggle("hidden",!p.is_admin);
+  $("helloTitle").textContent="Olá, "+((p.nome_completo||"cliente").split(" ")[0]);
+  $("stServices").textContent=servicos.length;
+  $("stOpen").textContent=orcamentos.concat(chamados)
+    .filter(function(x){return x.status!=="concluido"&&x.status!=="cancelado"}).length;
+
+  $("noticesList").innerHTML=cache.avisos.length?cache.avisos.map(function(n){
+      return itemHtml(n.titulo,n.corpo+" · "+fmtDate(n.created_at),"aviso");
+    }).join("").replace(/>aviso</g,">Aviso<")
+    :emptyHtml("Sem avisos no momento","Comunicados da Atlas aparecem aqui.");
+
+  $("servicesList").innerHTML=servicos.length?servicos.map(function(s){
+      return itemHtml(s.nome,"Registrado em "+fmtDate(s.created_at),s.status);
+    }).join("")
+    :emptyHtml("Nenhum serviço contratado registrado",
+      "Quando a Atlas registrar seu plano/serviço, ele aparece aqui com a situação. Quer contratar? Solicite um orçamento.");
+
+  var hist=orcamentos.map(function(q){return{title:"Orçamento: "+q.servico,
+      sub:q.cidade+" · "+fmtDate(q.created_at),status:q.status,at:q.created_at}})
+    .concat(chamados.map(function(t){return{title:"Suporte: "+t.tipo,
+      sub:fmtDate(t.created_at),status:t.status,at:t.created_at}}))
+    .sort(function(a,b){return String(b.at).localeCompare(String(a.at))});
+  $("historyList").innerHTML=hist.length?hist.map(function(h){
+      return itemHtml(h.title,h.sub,h.status)}).join("")
+    :emptyHtml("Nenhuma solicitação ainda","Seus orçamentos e chamados ficam registrados aqui.");
+
+  $("quotesList").innerHTML=orcamentos.length?orcamentos.map(function(q){
+      return itemHtml(q.servico,q.cidade+" · "+q.endereco+" · "+fmtDate(q.created_at),q.status);
+    }).join("")
+    :emptyHtml("Nenhum orçamento solicitado","Use o formulário acima.");
+
+  $("ticketsList").innerHTML=chamados.length?chamados.map(function(t){
+      return itemHtml(t.tipo,"Prioridade "+(PRIORITY_LABEL[t.prioridade]||t.prioridade)+
+        " · "+fmtDate(t.created_at)+" · "+t.descricao,t.status);
+    }).join("")
+    :emptyHtml("Nenhum chamado aberto","Use o formulário acima se precisar de suporte.");
+
+  $("p-name").value=p.nome_completo||"";$("p-email").value=p.email;
+  $("p-phone").value=p.whatsapp||"";
+  if(p.cidade)$("p-city").value=p.cidade;
+  $("p-address").value=p.endereco||"";
+
+  if(p.is_admin)renderAdmin();
+}
+
 function renderAdmin(){
-  var list=users();
-  document.getElementById("adminUsers").innerHTML="<table><tr><th>Nome</th><th>E-mail</th><th>Cidade</th><th>Perfil</th></tr>"+
-    list.map(function(x){return"<tr><td>"+esc(x.name)+"</td><td>"+esc(x.email)+"</td><td>"+esc(x.city||"—")+"</td><td>"+esc(x.role)+"</td></tr>"}).join("")+"</table>";
-  document.getElementById("as-user").innerHTML=list.filter(function(x){return x.role==="client"})
-    .map(function(x){return'<option value="'+esc(x.id)+'">'+esc(x.name)+" ("+esc(x.email)+")</option>"}).join("");
-  var all=load(K.quotes,[]).map(function(q){return{kind:"Orçamento",id:q.id,title:q.service,userId:q.userId,status:q.status,at:q.createdAt}})
-    .concat(load(K.tickets,[]).map(function(t){return{kind:"Suporte",id:t.id,title:t.type,userId:t.userId,status:t.status,at:t.createdAt}}))
-    .sort(function(a,b){return b.at.localeCompare(a.at)});
-  document.getElementById("adminRequests").innerHTML=all.length?all.map(function(r){
-    var owner=(list.find(function(x){return x.id===r.userId})||{}).name||"—";
-    return '<div class="item"><div><b>'+esc(r.kind)+": "+esc(r.title)+"</b><small>"+esc(owner)+" · "+fmtDate(r.at)+'</small></div>'+
+  var list=cache.profiles;
+  $("adminUsers").innerHTML="<table><tr><th>Nome</th><th>E-mail</th><th>WhatsApp</th><th>Cidade</th><th>Perfil</th></tr>"+
+    list.map(function(x){return "<tr><td>"+esc(x.nome_completo||"—")+"</td><td>"+esc(x.email)+
+      "</td><td>"+esc(x.whatsapp||"—")+"</td><td>"+esc(x.cidade||"—")+"</td><td>"+
+      (x.is_admin?"admin":"cliente")+"</td></tr>"}).join("")+"</table>";
+  $("as-user").innerHTML=list.filter(function(x){return !x.is_admin})
+    .map(function(x){return '<option value="'+esc(x.id)+'">'+
+      esc(x.nome_completo||x.email)+" ("+esc(x.email)+")</option>"}).join("");
+
+  var nameOf=function(id){
+    var u=list.find(function(x){return x.id===id});
+    return u?(u.nome_completo||u.email):"—";
+  };
+  var all=cache.orcamentos.map(function(q){return{table:"orcamentos",kind:"Orçamento",
+      id:q.id,title:q.servico,cliente_id:q.cliente_id,status:q.status,at:q.created_at,
+      statuses:["recebido","em_analise","em_atendimento","concluido","cancelado"]}})
+    .concat(cache.chamados.map(function(t){return{table:"chamados",kind:"Suporte",
+      id:t.id,title:t.tipo,cliente_id:t.cliente_id,status:t.status,at:t.created_at,
+      statuses:["aberto","em_analise","em_atendimento","concluido","cancelado"]}}))
+    .sort(function(a,b){return String(b.at).localeCompare(String(a.at))});
+
+  $("adminRequests").innerHTML=all.length?all.map(function(r){
+    return '<div class="item"><div><b>'+esc(r.kind)+": "+esc(r.title)+"</b><small>"+
+      esc(nameOf(r.cliente_id))+" · "+fmtDate(r.at)+'</small></div>'+
       '<span style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">'+badge(r.status)+
-      '<select data-req-kind="'+esc(r.kind)+'" data-req-id="'+esc(r.id)+'" aria-label="Alterar status">'+
-      ["Recebido","Aberto","Em análise","Em atendimento","Concluído"].map(function(s){return'<option'+(s===r.status?" selected":"")+">"+s+"</option>"}).join("")+
-      "</select></span></div>"}).join("")
-    :'<div class="empty"><b>Nenhuma solicitação</b>Orçamentos e chamados dos clientes aparecem aqui.</div>';
+      '<select data-req-table="'+r.table+'" data-req-id="'+esc(r.id)+'" aria-label="Alterar status">'+
+      r.statuses.map(function(s){return '<option value="'+s+'"'+
+        (s===r.status?" selected":"")+">"+esc(statusLabel(s))+"</option>"}).join("")+
+      "</select></span></div>";
+  }).join("")
+  :emptyHtml("Nenhuma solicitação","Orçamentos e chamados dos clientes aparecem aqui.");
+
   document.querySelectorAll("[data-req-id]").forEach(function(sel){
-    sel.addEventListener("change",function(){
-      var key=sel.dataset.reqKind==="Orçamento"?K.quotes:K.tickets;
-      var arr=load(key,[]),it=arr.find(function(x){return x.id===sel.dataset.reqId});
-      if(it){it.status=sel.value;save(key,arr);render()}
+    sel.addEventListener("change",async function(){
+      sel.disabled=true;
+      var r=await sb.from(sel.dataset.reqTable)
+        .update({status:sel.value}).eq("id",sel.dataset.reqId);
+      if(r.error){alert("Não foi possível atualizar o status: "+r.error.message);sel.disabled=false;return}
+      try{await loadData()}catch(e){sel.disabled=false}
     });
   });
 }
-document.getElementById("quoteForm").addEventListener("submit",function(e){
-  e.preventDefault();var u=me();if(!u)return;
-  var address=document.getElementById("q-address").value.trim(),desc=document.getElementById("q-desc").value.trim();
-  if(!address||!desc){setMsg("quoteMsg","Preencha endereço/bairro e a descrição.");return}
-  var q={id:uid(),userId:u.id,service:document.getElementById("q-service").value,city:document.getElementById("q-city").value,address:address,desc:desc,status:"Recebido",createdAt:new Date().toISOString()};
-  var arr=load(K.quotes,[]);arr.push(q);save(K.quotes,arr);
-  openWhats(["Olá, Atlas Conecta! Quero solicitar um orçamento pela Área do Cliente.","","*Dados do cliente*"].concat(clientLines(u)).concat(["","*Solicitação de orçamento*","Serviço desejado: "+q.service,"Cidade do atendimento: "+q.city,"Endereço / bairro: "+q.address,"Descrição da necessidade: "+q.desc,"Data/hora: "+fmtDate(q.createdAt)]));
-  e.target.reset();setMsg("quoteMsg","Solicitação salva e WhatsApp aberto com os dados preenchidos — é só apertar enviar lá.",true);render();
-});
-document.getElementById("ticketForm").addEventListener("submit",function(e){
-  e.preventDefault();var u=me();if(!u)return;
-  var desc=document.getElementById("t-desc").value.trim();
-  if(!desc){setMsg("ticketMsg","Descreva o problema.");return}
-  var t={id:uid(),userId:u.id,type:document.getElementById("t-type").value,priority:document.getElementById("t-priority").value,desc:desc,status:"Aberto",createdAt:new Date().toISOString()};
-  var arr=load(K.tickets,[]);arr.push(t);save(K.tickets,arr);
-  openWhats(["Olá, Atlas Conecta! Quero abrir um chamado de suporte pela Área do Cliente.","","*Dados do cliente*"].concat(clientLines(u)).concat(["","*Chamado de suporte*","Tipo: "+t.type,"Prioridade: "+t.priority,"Descrição do problema: "+t.desc,"Data/hora: "+fmtDate(t.createdAt)]));
-  e.target.reset();setMsg("ticketMsg","Chamado salvo e WhatsApp aberto com os dados preenchidos — é só apertar enviar lá.",true);render();
-});
-document.getElementById("profileForm").addEventListener("submit",function(e){
-  e.preventDefault();var u=me();if(!u)return;
-  var list=users(),x=list.find(function(y){return y.id===u.id});
-  x.name=document.getElementById("p-name").value.trim()||x.name;
-  x.phone=document.getElementById("p-phone").value.trim();
-  x.city=document.getElementById("p-city").value;
-  x.address=document.getElementById("p-address").value.trim();
-  save(K.users,list);setMsg("profileMsg","Dados salvos neste navegador.",true);render();
-});
-document.getElementById("passForm").addEventListener("submit",async function(e){
-  e.preventDefault();var u=me();if(!u)return;
-  if(u.passHash!==await hash(document.getElementById("pw-current").value)){setMsg("passMsg","Senha atual incorreta.");return}
-  var pw=document.getElementById("pw-new").value;
-  if(pw.length<8){setMsg("passMsg","A nova senha precisa ter pelo menos 8 caracteres.");return}
-  var list=users(),x=list.find(function(y){return y.id===u.id});
-  x.passHash=await hash(pw);save(K.users,list);e.target.reset();setMsg("passMsg","Senha atualizada.",true);
-});
-document.getElementById("adminServiceForm").addEventListener("submit",function(e){
-  e.preventDefault();
-  var userId=document.getElementById("as-user").value,name=document.getElementById("as-name").value.trim();
-  if(!userId||!name){setMsg("adminServiceMsg","Escolha o cliente e informe o serviço.");return}
-  var arr=load(K.services,[]);
-  arr.push({id:uid(),userId:userId,name:name,status:document.getElementById("as-status").value,createdAt:new Date().toISOString()});
-  save(K.services,arr);document.getElementById("as-name").value="";
-  setMsg("adminServiceMsg","Serviço registrado. O cliente já vê no painel dele.",true);render();
-});
-document.getElementById("adminNoticeForm").addEventListener("submit",function(e){
-  e.preventDefault();
-  var title=document.getElementById("an-title").value.trim(),body=document.getElementById("an-body").value.trim();
-  if(!title||!body){setMsg("adminNoticeMsg","Preencha título e texto.");return}
-  var arr=load(K.notices,[]);arr.push({id:uid(),title:title,body:body,createdAt:new Date().toISOString()});
-  save(K.notices,arr);e.target.reset();setMsg("adminNoticeMsg","Aviso publicado para os clientes (demo).",true);render();
-});
+
 function enterApp(){
-  document.getElementById("authView").classList.add("hidden");
-  document.getElementById("appView").classList.remove("hidden");
-  document.getElementById("logoutBtn").classList.remove("hidden");
-  switchTab("painel");render();
+  $("authView").classList.add("hidden");
+  $("appView").classList.remove("hidden");
+  $("logoutBtn").classList.remove("hidden");
+  switchTab("painel");
 }
-seed().then(function(){if(me())enterApp()});
+function exitApp(){
+  currentUser=null;currentProfile=null;
+  cache={profiles:[],orcamentos:[],chamados:[],servicos:[],avisos:[]};
+  $("appView").classList.add("hidden");
+  $("authView").classList.remove("hidden");
+  $("logoutBtn").classList.add("hidden");
+  showAuth("loginForm");
+}
+
+async function startSession(user){
+  currentUser=user;
+  await loadProfile();
+  enterApp();
+  await loadData();
+}
+
+/* ---------------- autenticação ---------------- */
+$("loginForm").addEventListener("submit",async function(e){
+  e.preventDefault();busy(e.target,true);setMsg("loginMsg","");
+  try{
+    var r=await sb.auth.signInWithPassword({
+      email:$("li-email").value.trim().toLowerCase(),
+      password:$("li-pass").value
+    });
+    if(r.error)throw r.error;
+    await startSession(r.data.user);
+  }catch(err){
+    setMsg("loginMsg","Login ou senha inválidos. Confira ou use o primeiro acesso.");
+  }finally{busy(e.target,false)}
+});
+
+$("registerForm").addEventListener("submit",async function(e){
+  e.preventDefault();
+  var name=$("rg-name").value.trim(),email=$("rg-email").value.trim().toLowerCase();
+  var pw=$("rg-pass").value,pw2=$("rg-pass2").value;
+  if(!name||!email){setMsg("registerMsg","Preencha nome e e-mail.");return}
+  if(pw.length<8){setMsg("registerMsg","A senha precisa ter pelo menos 8 caracteres.");return}
+  if(pw!==pw2){setMsg("registerMsg","As senhas não conferem.");return}
+  busy(e.target,true);setMsg("registerMsg","");
+  try{
+    var r=await sb.auth.signUp({
+      email:email,password:pw,
+      options:{
+        data:{nome_completo:name,whatsapp:$("rg-phone").value.trim(),
+              cidade:$("rg-city").value,documento:$("rg-doc").value.trim()},
+        emailRedirectTo:window.location.origin+window.location.pathname
+      }
+    });
+    if(r.error)throw r.error;
+    if(r.data.session&&r.data.user){
+      await startSession(r.data.user);
+    }else{
+      /* Confirmação de e-mail ligada no Supabase. */
+      showAuth("loginForm");
+      setMsg("loginMsg","Conta criada. Confirme pelo link enviado ao seu e-mail e depois entre aqui.",true);
+    }
+  }catch(err){
+    setMsg("registerMsg","Não foi possível criar a conta: "+(err.message||err));
+  }finally{busy(e.target,false)}
+});
+
+$("rcSend").addEventListener("click",async function(){
+  var email=$("rc-email").value.trim().toLowerCase();
+  if(!email){setMsg("recoverMsg","Informe seu e-mail cadastrado.");return}
+  this.disabled=true;
+  try{
+    var r=await sb.auth.resetPasswordForEmail(email,{
+      redirectTo:window.location.origin+window.location.pathname
+    });
+    if(r.error)throw r.error;
+    setMsg("recoverMsg","Se este e-mail tiver conta, enviamos um link seguro para redefinir a senha.",true);
+  }catch(err){
+    setMsg("recoverMsg","Não foi possível enviar agora: "+(err.message||err));
+  }finally{this.disabled=false}
+});
+
+$("recoverForm").addEventListener("submit",async function(e){
+  e.preventDefault();
+  if(!recoveryMode){
+    setMsg("recoverMsg","Use o botão acima para receber o link de recuperação no seu e-mail.");
+    return;
+  }
+  var pw=$("rc-pass").value;
+  if(pw.length<8){setMsg("recoverMsg","A nova senha precisa ter pelo menos 8 caracteres.");return}
+  busy(e.target,true);
+  try{
+    var r=await sb.auth.updateUser({password:pw});
+    if(r.error)throw r.error;
+    recoveryMode=false;
+    history.replaceState(null,"",window.location.pathname);
+    var s=await sb.auth.getSession();
+    if(s.data.session){await startSession(s.data.session.user)}
+    else{showAuth("loginForm");setMsg("loginMsg","Senha redefinida. Entre com a nova senha.",true)}
+  }catch(err){
+    setMsg("recoverMsg","Não foi possível redefinir: "+(err.message||err));
+  }finally{busy(e.target,false)}
+});
+
+$("logoutBtn").addEventListener("click",async function(){
+  try{await sb.auth.signOut()}catch(e){}
+  exitApp();
+});
+
+/* ---------------- orçamento / suporte (banco + WhatsApp) ---------------- */
+$("quoteForm").addEventListener("submit",async function(e){
+  e.preventDefault();if(!currentProfile)return;
+  var address=$("q-address").value.trim(),desc=$("q-desc").value.trim();
+  if(!address||!desc){setMsg("quoteMsg","Preencha endereço/bairro e a descrição.");return}
+  var payload={cliente_id:currentProfile.id,servico:$("q-service").value,
+    cidade:$("q-city").value,endereco:address,descricao:desc};
+  /* Abre a aba já no clique para o navegador não bloquear o WhatsApp depois. */
+  var win=window.open("","_blank");
+  busy(e.target,true);setMsg("quoteMsg","");
+  try{
+    var r=await sb.from("orcamentos").insert(payload).select("*").single();
+    if(r.error)throw r.error;
+    var lines=["Olá, Atlas Conecta! Quero solicitar um orçamento pela Área do Cliente.","","*Dados do cliente*"]
+      .concat(clientLines(currentProfile))
+      .concat(["","*Solicitação de orçamento*","Serviço desejado: "+payload.servico,
+        "Cidade do atendimento: "+payload.cidade,"Endereço / bairro: "+payload.endereco,
+        "Descrição da necessidade: "+payload.descricao,
+        "Data/hora: "+fmtDate(r.data.created_at)]);
+    if(win)win.location.href=whatsUrl(lines);else window.open(whatsUrl(lines),"_blank","noopener");
+    e.target.reset();
+    setMsg("quoteMsg","Solicitação registrada e WhatsApp aberto com os dados preenchidos — é só apertar enviar lá.",true);
+    await loadData();
+  }catch(err){
+    if(win)win.close();
+    setMsg("quoteMsg","Não foi possível registrar agora: "+(err.message||err)+
+      " Você também pode chamar direto no WhatsApp (71) 98209-8092.");
+  }finally{busy(e.target,false)}
+});
+
+$("ticketForm").addEventListener("submit",async function(e){
+  e.preventDefault();if(!currentProfile)return;
+  var desc=$("t-desc").value.trim();
+  if(!desc){setMsg("ticketMsg","Descreva o problema.");return}
+  var priorityMap={"Alta":"alta","Normal":"normal","Baixa":"baixa"};
+  var payload={cliente_id:currentProfile.id,tipo:$("t-type").value,
+    prioridade:priorityMap[$("t-priority").value]||"normal",descricao:desc};
+  var win=window.open("","_blank");
+  busy(e.target,true);setMsg("ticketMsg","");
+  try{
+    var r=await sb.from("chamados").insert(payload).select("*").single();
+    if(r.error)throw r.error;
+    var lines=["Olá, Atlas Conecta! Quero abrir um chamado de suporte pela Área do Cliente.","","*Dados do cliente*"]
+      .concat(clientLines(currentProfile))
+      .concat(["","*Chamado de suporte*","Tipo: "+payload.tipo,
+        "Prioridade: "+(PRIORITY_LABEL[payload.prioridade]||payload.prioridade),
+        "Descrição do problema: "+payload.descricao,
+        "Data/hora: "+fmtDate(r.data.created_at)]);
+    if(win)win.location.href=whatsUrl(lines);else window.open(whatsUrl(lines),"_blank","noopener");
+    e.target.reset();
+    setMsg("ticketMsg","Chamado registrado e WhatsApp aberto com os dados preenchidos — é só apertar enviar lá.",true);
+    await loadData();
+  }catch(err){
+    if(win)win.close();
+    setMsg("ticketMsg","Não foi possível registrar agora: "+(err.message||err)+
+      " Você também pode chamar direto no WhatsApp (71) 98209-8092.");
+  }finally{busy(e.target,false)}
+});
+
+/* ---------------- cadastro / senha ---------------- */
+$("profileForm").addEventListener("submit",async function(e){
+  e.preventDefault();if(!currentProfile)return;busy(e.target,true);
+  try{
+    var r=await sb.from("profiles").update({
+      nome_completo:$("p-name").value.trim()||currentProfile.nome_completo,
+      whatsapp:$("p-phone").value.trim()||null,
+      cidade:$("p-city").value,
+      endereco:$("p-address").value.trim()||null
+    }).eq("id",currentProfile.id).select("*").single();
+    if(r.error)throw r.error;
+    currentProfile=r.data;
+    setMsg("profileMsg","Dados salvos na sua conta.",true);render();
+  }catch(err){
+    setMsg("profileMsg","Não foi possível salvar: "+(err.message||err));
+  }finally{busy(e.target,false)}
+});
+
+$("passForm").addEventListener("submit",async function(e){
+  e.preventDefault();busy(e.target,true);
+  var pw=$("pw-new").value;
+  if(pw.length<8){setMsg("passMsg","A nova senha precisa ter pelo menos 8 caracteres.");busy(e.target,false);return}
+  try{
+    var r=await sb.auth.updateUser({password:pw});
+    if(r.error)throw r.error;
+    e.target.reset();setMsg("passMsg","Senha atualizada.",true);
+  }catch(err){
+    setMsg("passMsg","Não foi possível atualizar: "+(err.message||err));
+  }finally{busy(e.target,false)}
+});
+
+/* ---------------- admin ---------------- */
+$("adminServiceForm").addEventListener("submit",async function(e){
+  e.preventDefault();busy(e.target,true);
+  var statusMap={"Ativo":"ativo","Instalação agendada":"instalacao_agendada",
+    "Em análise de viabilidade":"em_analise_viabilidade","Suspenso":"suspenso","Encerrado":"encerrado"};
+  var userId=$("as-user").value,name=$("as-name").value.trim();
+  if(!userId||!name){setMsg("adminServiceMsg","Escolha o cliente e informe o serviço.");busy(e.target,false);return}
+  try{
+    var r=await sb.from("servicos").insert({cliente_id:userId,nome:name,
+      status:statusMap[$("as-status").value]||"ativo"});
+    if(r.error)throw r.error;
+    $("as-name").value="";
+    setMsg("adminServiceMsg","Serviço registrado. O cliente já vê no painel dele.",true);
+    await loadData();
+  }catch(err){
+    setMsg("adminServiceMsg","Não foi possível registrar: "+(err.message||err));
+  }finally{busy(e.target,false)}
+});
+
+$("adminNoticeForm").addEventListener("submit",async function(e){
+  e.preventDefault();busy(e.target,true);
+  var title=$("an-title").value.trim(),body=$("an-body").value.trim();
+  if(!title||!body){setMsg("adminNoticeMsg","Preencha título e texto.");busy(e.target,false);return}
+  try{
+    var r=await sb.from("avisos").insert({titulo:title,corpo:body});
+    if(r.error)throw r.error;
+    e.target.reset();setMsg("adminNoticeMsg","Aviso publicado para os clientes.",true);
+    await loadData();
+  }catch(err){
+    setMsg("adminNoticeMsg","Não foi possível publicar: "+(err.message||err));
+  }finally{busy(e.target,false)}
+});
+
+/* ---------------- início ---------------- */
+async function init(){
+  if(!window.supabase||!window.supabase.createClient){
+    setMsg("loginMsg","Não foi possível carregar o sistema de acesso. Confira sua internet e recarregue a página.");
+    return;
+  }
+  sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY,{
+    auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}
+  });
+
+  sb.auth.onAuthStateChange(function(event,session){
+    if(event==="PASSWORD_RECOVERY"){
+      recoveryMode=true;
+      exitApp();showAuth("recoverForm");
+      $("rcStep2").classList.remove("hidden");
+      setMsg("recoverMsg","Link confirmado. Defina sua nova senha abaixo.",true);
+    }else if(event==="SIGNED_OUT"){
+      exitApp();
+    }
+  });
+
+  if(/[?&#]type=recovery/.test(window.location.href)){
+    recoveryMode=true;showAuth("recoverForm");
+    $("rcStep2").classList.remove("hidden");
+    setMsg("recoverMsg","Link confirmado. Defina sua nova senha abaixo.",true);
+    return;
+  }
+  try{
+    var s=await sb.auth.getSession();
+    if(s.data.session&&s.data.session.user)await startSession(s.data.session.user);
+  }catch(err){
+    setMsg("loginMsg","Não foi possível restaurar sua sessão. Entre novamente.");
+  }
+}
+init();
 })();
+
 </script>
 </body>
 </html>
