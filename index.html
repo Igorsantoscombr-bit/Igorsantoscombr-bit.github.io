@@ -277,7 +277,10 @@ footer{background:linear-gradient(180deg,#07142c,#02071a);border-top:1px solid v
 @media (max-width:760px){.trust-grid{grid-template-columns:repeat(2,1fr);gap:16px 12px}}
 
 /* Foco nos serviços ativos */
-.top-phone{margin-left:14px;white-space:nowrap}
+.top-contact{display:flex;flex-direction:column;align-items:center;gap:3px;margin-left:14px}
+.top-phone{white-space:nowrap;padding:9px 16px}
+.top-email{font-size:.8rem;font-weight:700;color:var(--cyan);white-space:nowrap}
+.top-email:hover{color:#fff}
 .active-grid{grid-template-columns:repeat(3,1fr)}
 .active-grid .div-card ul{grid-template-columns:1fr}
 .active-grid .div-link{font-size:.98rem}
@@ -290,7 +293,8 @@ footer{background:linear-gradient(180deg,#07142c,#02071a);border-top:1px solid v
 .soon-list a:hover{color:#fff;border-color:rgba(0,212,255,.55)}
 .soon-list small{color:var(--cyan);font-size:.72rem;font-weight:800;text-transform:uppercase;letter-spacing:.06em;margin-left:7px}
 @media (max-width:1080px){
-  .top-phone{order:2;margin-left:auto;padding:10px 14px;font-size:.88rem}
+  .top-contact{order:2;margin-left:auto}
+  .top-phone{padding:10px 14px;font-size:.88rem}
   .burger{order:3;margin-left:10px}
   nav.links{order:4}
 }
@@ -303,9 +307,10 @@ footer{background:linear-gradient(180deg,#07142c,#02071a);border-top:1px solid v
   .nav{flex-wrap:wrap;height:auto;padding:10px 0;row-gap:8px}
   .brand{order:1}
   .burger{order:2;width:42px;height:42px;margin-left:auto}
-  .top-phone{order:3;width:100%;margin-left:0}
-  nav.links{top:118px}
-  .hero{padding-top:168px}
+  .top-contact{order:3;width:100%;margin-left:0}
+  .top-phone{width:100%}
+  nav.links{top:140px}
+  .hero{padding-top:190px}
   .soon-box{padding:20px}
 }
 </style>
@@ -327,7 +332,10 @@ footer{background:linear-gradient(180deg,#07142c,#02071a);border-top:1px solid v
       <a href="#em-breve">Em breve</a>
       <a href="#contato">Contato</a>
     </nav>
-    <a class="btn btn-primary top-phone" href="https://wa.me/5571982098092" target="_blank" rel="noopener" aria-label="Chamar a Atlas Conecta no WhatsApp (71) 98209-8092">WhatsApp (71) 98209-8092</a>
+    <span class="top-contact">
+      <a class="btn btn-primary top-phone" href="https://wa.me/5571982098092" target="_blank" rel="noopener" aria-label="Chamar a Atlas Conecta no WhatsApp (71) 98209-8092">WhatsApp (71) 98209-8092</a>
+      <a class="top-email" href="mailto:contato@atlasconecta.net.br">contato@atlasconecta.net.br</a>
+    </span>
   </div>
 </header>
 
@@ -436,11 +444,15 @@ footer{background:linear-gradient(180deg,#07142c,#02071a);border-top:1px solid v
       <div class="contact-info reveal">
         <span class="kicker">Contato</span>
         <h2 class="display" style="font-size:clamp(1.9rem,4vw,2.7rem);font-weight:900;font-style:italic">Vamos montar <span>seu projeto?</span></h2>
-        <p>Conte o que você precisa — internet, câmeras de segurança ou uma pequena instalação elétrica. Chame no WhatsApp <a href="https://wa.me/5571982098092" target="_blank" rel="noopener"><strong>(71) 98209-8092</strong></a>, no Instagram <a href="https://instagram.com/atlasconecta_net" target="_blank" rel="noopener"><strong>@atlasconecta_net</strong></a> ou preencha o formulário.</p>
+        <p>Conte o que você precisa — internet, câmeras de segurança ou uma pequena instalação elétrica. Chame no WhatsApp <a href="https://wa.me/5571982098092" target="_blank" rel="noopener"><strong>(71) 98209-8092</strong></a>, envie um e-mail para <a href="mailto:contato@atlasconecta.net.br"><strong>contato@atlasconecta.net.br</strong></a>, fale no Instagram <a href="https://instagram.com/atlasconecta_net" target="_blank" rel="noopener"><strong>@atlasconecta_net</strong></a> ou preencha o formulário.</p>
         <div class="contact-lines">
           <div class="contact-line">
             <svg viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5z"/></svg>
             <span><small>Telefone / WhatsApp</small><strong><a href="https://wa.me/5571982098092" target="_blank" rel="noopener">(71) 98209-8092</a> — peça seu orçamento</strong></span>
+          </div>
+          <div class="contact-line">
+            <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+            <span><small>E-mail</small><strong><a href="mailto:contato@atlasconecta.net.br">contato@atlasconecta.net.br</a></strong></span>
           </div>
           <div class="contact-line">
             <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.9 5.7 3.9 9S14.6 18.4 12 21c-2.6-2.6-3.9-5.7-3.9-9S9.4 5.6 12 3z"/></svg>
@@ -494,7 +506,7 @@ footer{background:linear-gradient(180deg,#07142c,#02071a);border-top:1px solid v
     </div>
     <div class="copy">
       <span>© <span id="year"></span> Atlas Conecta. Todos os direitos reservados.</span>
-      <span>Internet · Câmeras de segurança · Pequenas instalações elétricas · <a href="https://wa.me/5571982098092" target="_blank" rel="noopener">(71) 98209-8092</a> · <a href="https://instagram.com/atlasconecta_net" target="_blank" rel="noopener">@atlasconecta_net</a> · www.atlasconecta.net.br</span>
+      <span>Internet · Câmeras de segurança · Pequenas instalações elétricas · <a href="https://wa.me/5571982098092" target="_blank" rel="noopener">(71) 98209-8092</a> · <a href="mailto:contato@atlasconecta.net.br">contato@atlasconecta.net.br</a> · <a href="https://instagram.com/atlasconecta_net" target="_blank" rel="noopener">@atlasconecta_net</a> · www.atlasconecta.net.br</span>
     </div>
   </div>
 </footer>
