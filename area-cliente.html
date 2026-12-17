@@ -109,7 +109,7 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:#6f87ab;font-size:.
     </span>
   </div>
 </header>
-<div class="demo-banner">PROTÓTIPO LOCAL — dados ficam só neste navegador (localStorage). Não é o sistema real de clientes/faturas. Não use senha verdadeira.</div>
+<div class="demo-banner">Financeiro em implantação — faturas e boletos ainda não estão disponíveis aqui. Orçamentos e suporte são enviados pelo WhatsApp.</div>
 
 <main class="wrap">
   <!-- ===== AUTENTICAÇÃO ===== -->
@@ -256,7 +256,7 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:#6f87ab;font-size:.
           </div>
           <div class="field"><label for="q-address">Endereço / bairro *</label><input id="q-address" type="text" placeholder="Rua, número, bairro, ponto de referência"></div>
           <div class="field"><label for="q-desc">Descreva a necessidade *</label><textarea id="q-desc" placeholder="Ex.: Quero internet para casa e 4 câmeras com acesso pelo celular."></textarea></div>
-          <button class="btn btn-primary" type="submit">Enviar solicitação</button>
+          <button class="btn btn-primary" type="submit">Enviar pelo WhatsApp</button>
           <p class="msg" id="quoteMsg" role="status" aria-live="polite"></p>
         </form>
         <div class="box"><h3>Minhas solicitações de orçamento</h3><div id="quotesList"></div></div>
@@ -274,7 +274,7 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:#6f87ab;font-size:.
               <select id="t-priority"><option>Normal</option><option>Alta</option><option>Baixa</option></select></div>
           </div>
           <div class="field"><label for="t-desc">Descreva o problema *</label><textarea id="t-desc" placeholder="O que aconteceu? Desde quando? Alguma luz/erro no equipamento?"></textarea></div>
-          <button class="btn btn-primary" type="submit">Abrir chamado</button>
+          <button class="btn btn-primary" type="submit">Enviar chamado pelo WhatsApp</button>
           <p class="msg" id="ticketMsg" role="status" aria-live="polite"></p>
         </form>
         <div class="box"><h3>Meus chamados</h3><div id="ticketsList"></div></div>
@@ -337,7 +337,7 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:#6f87ab;font-size:.
     </div>
   </section>
 </main>
-<footer>Atlas Conecta — Tecnologia que conecta. Segurança que protege. Soluções para sua região. · Seg–sáb, 8h–15h · (71) 98209-8092 · Protótipo local, não publicado.</footer>
+<footer>Atlas Conecta — Tecnologia que conecta. Segurança que protege. Soluções para sua região. · Seg–sáb, 8h–15h · (71) 98209-8092 · Financeiro em implantação.</footer>
 
 <script>
 (function(){
@@ -348,6 +348,8 @@ function save(k,v){localStorage.setItem(k,JSON.stringify(v))}
 function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,8)}
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 function fmtDate(iso){try{return new Date(iso).toLocaleString("pt-BR")}catch(e){return iso}}
+function openWhats(lines){window.open("https://wa.me/5571982098092?text="+encodeURIComponent(lines.filter(Boolean).join("\n")),"_blank","noopener")}
+function clientLines(u){return["Nome: "+u.name,"E-mail: "+u.email,u.phone?"WhatsApp do cliente: "+u.phone:"","Cidade do cadastro: "+(u.city||"—"),u.address?"Endereço do cadastro: "+u.address:""]}
 async function hash(pw){
   if(window.crypto&&crypto.subtle){var buf=await crypto.subtle.digest("SHA-256",new TextEncoder().encode("atlas-proto::"+pw));
     return Array.from(new Uint8Array(buf)).map(function(b){return b.toString(16).padStart(2,"0")}).join("")}
@@ -501,17 +503,19 @@ document.getElementById("quoteForm").addEventListener("submit",function(e){
   e.preventDefault();var u=me();if(!u)return;
   var address=document.getElementById("q-address").value.trim(),desc=document.getElementById("q-desc").value.trim();
   if(!address||!desc){setMsg("quoteMsg","Preencha endereço/bairro e a descrição.");return}
-  var arr=load(K.quotes,[]);
-  arr.push({id:uid(),userId:u.id,service:document.getElementById("q-service").value,city:document.getElementById("q-city").value,address:address,desc:desc,status:"Recebido",createdAt:new Date().toISOString()});
-  save(K.quotes,arr);e.target.reset();setMsg("quoteMsg","Solicitação enviada (protótipo local). Acompanhe o andamento abaixo.",true);render();
+  var q={id:uid(),userId:u.id,service:document.getElementById("q-service").value,city:document.getElementById("q-city").value,address:address,desc:desc,status:"Recebido",createdAt:new Date().toISOString()};
+  var arr=load(K.quotes,[]);arr.push(q);save(K.quotes,arr);
+  openWhats(["Olá, Atlas Conecta! Quero solicitar um orçamento pela Área do Cliente.","","*Dados do cliente*"].concat(clientLines(u)).concat(["","*Solicitação de orçamento*","Serviço desejado: "+q.service,"Cidade do atendimento: "+q.city,"Endereço / bairro: "+q.address,"Descrição da necessidade: "+q.desc,"Data/hora: "+fmtDate(q.createdAt)]));
+  e.target.reset();setMsg("quoteMsg","Solicitação salva e WhatsApp aberto com os dados preenchidos — é só apertar enviar lá.",true);render();
 });
 document.getElementById("ticketForm").addEventListener("submit",function(e){
   e.preventDefault();var u=me();if(!u)return;
   var desc=document.getElementById("t-desc").value.trim();
   if(!desc){setMsg("ticketMsg","Descreva o problema.");return}
-  var arr=load(K.tickets,[]);
-  arr.push({id:uid(),userId:u.id,type:document.getElementById("t-type").value,priority:document.getElementById("t-priority").value,desc:desc,status:"Aberto",createdAt:new Date().toISOString()});
-  save(K.tickets,arr);e.target.reset();setMsg("ticketMsg","Chamado aberto (protótipo local). Acompanhe abaixo.",true);render();
+  var t={id:uid(),userId:u.id,type:document.getElementById("t-type").value,priority:document.getElementById("t-priority").value,desc:desc,status:"Aberto",createdAt:new Date().toISOString()};
+  var arr=load(K.tickets,[]);arr.push(t);save(K.tickets,arr);
+  openWhats(["Olá, Atlas Conecta! Quero abrir um chamado de suporte pela Área do Cliente.","","*Dados do cliente*"].concat(clientLines(u)).concat(["","*Chamado de suporte*","Tipo: "+t.type,"Prioridade: "+t.priority,"Descrição do problema: "+t.desc,"Data/hora: "+fmtDate(t.createdAt)]));
+  e.target.reset();setMsg("ticketMsg","Chamado salvo e WhatsApp aberto com os dados preenchidos — é só apertar enviar lá.",true);render();
 });
 document.getElementById("profileForm").addEventListener("submit",function(e){
   e.preventDefault();var u=me();if(!u)return;
