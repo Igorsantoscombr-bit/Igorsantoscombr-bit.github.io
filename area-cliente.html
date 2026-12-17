@@ -139,12 +139,6 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:#6f87ab;font-size:.
           <a href="#" id="goRegister">Primeiro acesso / criar conta</a>
           <a href="#" id="goRecover">Esqueci minha senha</a>
         </div>
-        <div class="demo-box"><strong>Contas de demonstração (protótipo):</strong><br>
-          Cliente: <code>cliente@demo.atlas</code> / <code>Cliente@2026</code><br>
-          Admin: <code>admin@atlasconecta.net.br</code> / <code>Atlas@2026</code><br>
-          <button class="btn btn-small" type="button" id="fillDemo" style="margin-top:10px">Preencher cliente demo</button>
-          <button class="btn btn-small" type="button" id="fillAdmin" style="margin-top:10px">Preencher admin demo</button>
-        </div>
       </form>
 
       <!-- Primeiro acesso / cadastro -->
@@ -356,13 +350,14 @@ async function hash(pw){
   var h=0;for(var i=0;i<pw.length;i++){h=(h*31+pw.charCodeAt(i))>>>0}return "fallback-"+h;
 }
 async function seed(){
-  var users=load(K.users,null);
-  if(!users){
-    users=[
-      {id:"u-admin",name:"Administração Atlas",email:"admin@atlasconecta.net.br",phone:"(71) 98209-8092",city:"Camaçari – BA",address:"",role:"admin",passHash:await hash("Atlas@2026"),createdAt:new Date().toISOString()},
-      {id:"u-demo",name:"Cliente Demonstração",email:"cliente@demo.atlas",phone:"",city:"Salvador – BA",address:"",role:"client",passHash:await hash("Cliente@2026"),createdAt:new Date().toISOString()}
-    ];
-    save(K.users,users);
+  var users=load(K.users,[]);
+  // Remove contas de demonstração que versões anteriores possam ter salvo neste navegador.
+  var demoIds={"u-admin":1,"u-demo":1};
+  var cleaned=users.filter(function(u){return !demoIds[u.id]});
+  if(cleaned.length!==users.length){
+    save(K.users,cleaned);
+    var sess=load(K.session,null);
+    if(sess&&demoIds[sess.userId]) localStorage.removeItem(K.session);
   }
   if(!load(K.notices,null)) save(K.notices,[{id:uid(),title:"Bem-vindo à Área do Cliente",body:"Este é um protótipo local para aprovação. Financeiro e faturas aguardam integração com o sistema de cobrança.",createdAt:new Date().toISOString()}]);
   ["quotes","tickets","services"].forEach(function(k){if(!load(K[k],null))save(K[k],[])});
@@ -376,8 +371,6 @@ function showAuth(which){
 document.getElementById("goRegister").addEventListener("click",function(e){e.preventDefault();showAuth("registerForm")});
 document.getElementById("goRecover").addEventListener("click",function(e){e.preventDefault();showAuth("recoverForm")});
 document.querySelectorAll(".backLogin").forEach(function(a){a.addEventListener("click",function(e){e.preventDefault();showAuth("loginForm")})});
-document.getElementById("fillDemo").addEventListener("click",function(){document.getElementById("li-email").value="cliente@demo.atlas";document.getElementById("li-pass").value="Cliente@2026"});
-document.getElementById("fillAdmin").addEventListener("click",function(){document.getElementById("li-email").value="admin@atlasconecta.net.br";document.getElementById("li-pass").value="Atlas@2026"});
 
 document.getElementById("loginForm").addEventListener("submit",async function(e){
   e.preventDefault();
