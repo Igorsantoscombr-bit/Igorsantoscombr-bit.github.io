@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <link rel="icon" href="data:,">
-<title>Atlas Conecta — Global Technology &amp; Connectivity</title>
-<meta name="description" content="Atlas Conecta: planos de internet e câmeras de segurança para sua casa e sua empresa. Consulte cobertura pelo WhatsApp (71) 98209-8092.">
+<title>Atlas Conecta — Internet, Câmeras e Instalações Elétricas</title>
+<meta name="description" content="Atlas Conecta: planos de internet, câmeras de segurança e pequenas instalações elétricas para sua casa e sua empresa. Peça orçamento pelo WhatsApp (71) 98209-8092.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,500;0,600;0,700;0,800;0,900;1,700;1,800;1,900&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -275,6 +275,39 @@ nav.links a:hover,nav.links a.active{background:linear-gradient(180deg,rgba(90,1
   box-shadow:inset 0 2px 6px rgba(0,0,0,.5),inset 0 -1px 0 rgba(255,255,255,.08)}
 footer{background:linear-gradient(180deg,#07142c,#02071a);border-top:1px solid var(--steel-line)}
 @media (max-width:760px){.trust-grid{grid-template-columns:repeat(2,1fr);gap:16px 12px}}
+
+/* Foco nos serviços ativos */
+.top-phone{margin-left:14px;white-space:nowrap}
+.active-grid{grid-template-columns:repeat(3,1fr)}
+.active-grid .div-card ul{grid-template-columns:1fr}
+.active-grid .div-link{font-size:.98rem}
+.soon-sec{padding:34px 0 54px}
+.soon-box{border:1px solid rgba(160,180,205,.28);border-radius:16px;padding:24px 26px;background:linear-gradient(145deg,rgba(52,76,110,.28),rgba(7,22,47,.72));box-shadow:inset 0 1px 0 rgba(255,255,255,.14)}
+.soon-box h2{font-size:1.15rem;font-weight:900;font-style:italic}
+.soon-box p{color:var(--muted);font-size:.94rem;margin-top:6px;max-width:72ch}
+.soon-list{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.soon-list a{font-size:.84rem;font-weight:700;color:#c9d9ee;border:1px solid rgba(160,180,205,.32);background:rgba(5,18,44,.5);padding:8px 13px;border-radius:999px;min-height:38px;display:inline-flex;align-items:center}
+.soon-list a:hover{color:#fff;border-color:rgba(0,212,255,.55)}
+.soon-list small{color:var(--cyan);font-size:.72rem;font-weight:800;text-transform:uppercase;letter-spacing:.06em;margin-left:7px}
+@media (max-width:1080px){
+  .top-phone{order:2;margin-left:auto;padding:10px 14px;font-size:.88rem}
+  .burger{order:3;margin-left:10px}
+  nav.links{order:4}
+}
+@media (max-width:900px){.active-grid{grid-template-columns:1fr}}
+@media (max-width:1240px){
+  nav.links a{padding:10px 7px;font-size:.86rem}
+  .top-phone{padding:10px 14px;font-size:.9rem}
+}
+@media (max-width:560px){
+  .nav{flex-wrap:wrap;height:auto;padding:10px 0;row-gap:8px}
+  .brand{order:1}
+  .burger{order:2;width:42px;height:42px;margin-left:auto}
+  .top-phone{order:3;width:100%;margin-left:0}
+  nav.links{top:118px}
+  .hero{padding-top:168px}
+  .soon-box{padding:20px}
+}
 </style>
 </head>
 <body>
@@ -288,15 +321,13 @@ footer{background:linear-gradient(180deg,#07142c,#02071a);border-top:1px solid v
     <button class="burger" id="burger" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu"><i></i><i></i><i></i></button>
     <nav class="links" id="menu" aria-label="Navegação principal">
       <a href="#inicio">Início</a>
-      <a href="#telecom">Telecom</a>
-      <a href="#security">Security</a>
-      <a href="#networks">Networks</a>
-      <a href="#software">Software</a>
-      <a href="#store">Store</a>
-      <a href="#cloud">Cloud</a>
-      <a href="#netguard">NetGuard AI</a>
+      <a href="#telecom">Internet</a>
+      <a href="#security">Câmeras</a>
+      <a href="#eletrica">Instalações elétricas</a>
+      <a href="#em-breve">Em breve</a>
+      <a href="#contato">Contato</a>
     </nav>
-    <a class="btn btn-primary btn-nav" href="#contato">Contato</a>
+    <a class="btn btn-primary top-phone" href="https://wa.me/5571982098092" target="_blank" rel="noopener" aria-label="Chamar a Atlas Conecta no WhatsApp (71) 98209-8092">WhatsApp (71) 98209-8092</a>
   </div>
 </header>
 
@@ -304,16 +335,15 @@ footer{background:linear-gradient(180deg,#07142c,#02071a);border-top:1px solid v
 <section class="hero" id="inicio">
   <div class="wrap hero-grid">
     <div>
-      <span class="kicker">Tecnologia • Conectividade • Infraestrutura</span>
-      <h1>Conectamos ideias.<br><span class="grad">Movemos o futuro.</span></h1>
-      <p>Planos de internet e câmeras de segurança para sua casa e sua empresa — do projeto à instalação e ao suporte. Novas áreas chegando aos poucos.</p>
+      <span class="kicker">Internet • Câmeras • Instalações elétricas</span>
+      <h1>Internet, câmeras e elétrica<br><span class="grad">sem complicação.</span></h1>
+      <p>Planos de internet, câmeras de segurança e pequenas instalações elétricas para sua casa e sua empresa — com instalação, configuração e suporte. Peça orçamento pelo WhatsApp <strong>(71) 98209-8092</strong>.</p>
       <div class="hero-ctas">
-        <a class="btn btn-primary" href="#solucoes">Explorar soluções</a>
-        <a class="btn btn-ghost" href="https://wa.me/5571982098092" target="_blank" rel="noopener">WhatsApp (71) 98209-8092</a>
+        <a class="btn btn-primary" href="https://wa.me/5571982098092?text=Ol%C3%A1%2C%20Atlas%20Conecta!%20Quero%20um%20or%C3%A7amento." target="_blank" rel="noopener">Pedir orçamento no WhatsApp</a>
+        <a class="btn btn-ghost" href="#solucoes">Ver serviços ativos</a>
       </div>
       <div class="hero-areas" aria-label="Áreas de atuação">
-        <span>Planos de Internet</span><span>Câmeras de Segurança</span><span>Wi-Fi bem distribuído</span>
-        <span>Monitoramento pelo celular</span><span>Suporte Técnico</span><span>Software e Cloud — em breve</span>
+        <span>Planos de internet</span><span>Câmeras de segurança</span><span>Pequenas instalações elétricas</span>
       </div>
     </div>
     <figure class="hero-media">
@@ -324,156 +354,42 @@ footer{background:linear-gradient(180deg,#07142c,#02071a);border-top:1px solid v
 
 <div class="trust" aria-label="Pilares da Atlas Conecta">
   <div class="wrap trust-grid">
-    <div class="trust-item"><b>01</b>Tecnologia</div>
-    <div class="trust-item"><b>02</b>Conectividade</div>
-    <div class="trust-item"><b>03</b>Segurança</div>
-    <div class="trust-item"><b>04</b>Inovação</div>
+    <div class="trust-item"><b>01</b>Internet</div>
+    <div class="trust-item"><b>02</b>Câmeras</div>
+    <div class="trust-item"><b>03</b>Elétrica</div>
+    <div class="trust-item"><b>04</b>Suporte</div>
   </div>
 </div>
 
 <section id="solucoes">
   <div class="wrap">
     <div class="sec-head reveal">
-      <span class="kicker">Ecossistema Atlas</span>
-      <h2>Uma conexão. <span>Muitas possibilidades.</span></h2>
-      <p>Hoje a Atlas atende com planos de internet e câmeras de segurança. As demais divisões estão a caminho e serão ativadas aos poucos.</p>
+      <span class="kicker">Serviços ativos</span>
+      <h2>O que a Atlas faz <span>hoje</span></h2>
+      <p>Atendimento focado em três frentes: internet, câmeras de segurança e pequenas instalações elétricas. Chame no WhatsApp <strong>(71) 98209-8092</strong> e peça seu orçamento.</p>
     </div>
-    <div class="div-grid">
+    <div class="div-grid active-grid">
       <article class="div-card reveal" id="telecom" data-num="01">
         <div class="div-ico"><svg viewBox="0 0 24 24"><path d="M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19.4" r="1.3" fill="#00d4ff" stroke="none"/><path d="M2.5 9a15 15 0 0 1 19 0"/></svg></div>
         <h3>Atlas <span>Telecom</span></h3>
         <p class="tag">Planos de internet para casa e empresa: conexão estável para trabalhar, vender e assistir sem travar.</p>
-        <ul><li>Planos de internet</li><li>Wi-Fi para casa e empresa</li><li>Instalação e configuração</li><li>Suporte técnico</li><li>Consulte a cobertura no seu endereço</li></ul>
-        <a class="div-link" href="#contato" data-interest="Atlas Telecom">Pedir orçamento <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <ul><li>Planos de internet</li><li>Wi-Fi para casa e empresa</li><li>Instalação e configuração</li><li>Suporte técnico</li><li>Consulte a disponibilidade no seu endereço</li></ul>
+        <a class="div-link" href="https://wa.me/5571982098092?text=Ol%C3%A1%2C%20Atlas%20Conecta!%20Quero%20informa%C3%A7%C3%B5es%20sobre%20planos%20de%20internet." target="_blank" rel="noopener">Pedir orçamento no WhatsApp <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       </article>
       <article class="div-card reveal" id="security" data-num="02">
         <div class="div-ico"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6l7-3z"/><path d="M9.2 12l2 2 3.6-3.8"/></svg></div>
         <h3>Atlas <span>Security</span></h3>
         <p class="tag">Câmeras de segurança para enxergar, registrar e proteger o que é seu — de dia e de noite, pelo celular.</p>
-        <ul><li>Câmeras de segurança e CFTV</li><li>Instalação e configuração</li><li>Monitoramento pelo celular</li><li>Cerca elétrica e alarmes — em breve</li></ul>
-        <a class="div-link" href="#contato" data-interest="Atlas Security">Pedir orçamento <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <ul><li>Câmeras de segurança e CFTV</li><li>Instalação e configuração</li><li>Monitoramento pelo celular</li><li>Orientação para acompanhar pelo celular</li></ul>
+        <a class="div-link" href="https://wa.me/5571982098092?text=Ol%C3%A1%2C%20Atlas%20Conecta!%20Quero%20um%20or%C3%A7amento%20de%20c%C3%A2meras%20de%20seguran%C3%A7a." target="_blank" rel="noopener">Pedir orçamento no WhatsApp <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       </article>
-      <article class="div-card reveal" id="networks" data-num="03">
-        <div class="div-ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.4"/><circle cx="5" cy="19" r="2.4"/><circle cx="19" cy="19" r="2.4"/><path d="M12 7.4v4M12 11.4L6.2 16.8M12 11.4l5.8 5.4"/></svg></div>
-        <h3>Atlas <span>Networks</span></h3>
-        <p class="tag"><strong>Em breve.</strong> Infraestrutura de rede bem feita: o alicerce invisível que faz tudo funcionar sem queda.</p>
-        <ul><li>Cabeamento estruturado</li><li>Switches e roteadores</li><li>Wi-Fi empresarial</li><li>Rack e organização</li><li>Fibra interna</li><li>Diagnóstico de rede</li></ul>
-        <a class="div-link" href="#contato" data-interest="Atlas Networks (em breve)">Quero ser avisado <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <article class="div-card reveal" id="eletrica" data-num="03">
+        <div class="div-ico"><svg viewBox="0 0 24 24"><path d="M13 2L4.5 13.5H11L9.5 22 19 10h-6.5L13 2z"/></svg></div>
+        <h3>Pequenas <span>instalações elétricas</span></h3>
+        <p class="tag">Serviços elétricos pontuais para casa e empresa, avaliados conforme a necessidade do local.</p>
+        <ul><li>Pequenas instalações elétricas</li><li>Instalação e ajustes pontuais</li><li>Organização e acabamento</li><li>Orientação de segurança</li><li>Orçamento pelo WhatsApp</li></ul>
+        <a class="div-link" href="https://wa.me/5571982098092?text=Ol%C3%A1%2C%20Atlas%20Conecta!%20Quero%20um%20or%C3%A7amento%20de%20pequena%20instala%C3%A7%C3%A3o%20el%C3%A9trica." target="_blank" rel="noopener">Pedir orçamento no WhatsApp <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       </article>
-      <article class="div-card reveal" id="software" data-num="04">
-        <div class="div-ico"><svg viewBox="0 0 24 24"><path d="M8 6l-5 6 5 6M16 6l5 6-5 6M13.5 4l-3 16"/></svg></div>
-        <h3>Atlas <span>Software</span></h3>
-        <p class="tag"><strong>Em breve.</strong> Sistemas e automação sob medida para organizar a operação e enxergar o negócio em tempo real.</p>
-        <ul><li>Sistemas sob medida</li><li>Painéis e dashboards</li><li>Automação de processos</li><li>Integrações</li><li>Aplicativos internos</li><li>Suporte e evolução</li></ul>
-        <a class="div-link" href="#contato" data-interest="Atlas Software (em breve)">Quero ser avisado <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-      </article>
-      <article class="div-card reveal" data-num="05">
-        <div class="div-ico"><svg viewBox="0 0 24 24"><path d="M4 7h16l-1.2 12.2a1.8 1.8 0 0 1-1.8 1.6H7a1.8 1.8 0 0 1-1.8-1.6L4 7z"/><path d="M8.5 10V6a3.5 3.5 0 0 1 7 0v4"/></svg></div>
-        <h3>Atlas <span>Store</span></h3>
-        <p class="tag"><strong>Em breve.</strong> Equipamentos selecionados de telecom, segurança e redes — com orientação de quem instala.</p>
-        <ul><li>Câmeras e gravadores</li><li>Roteadores e switches</li><li>Cabos e conectores</li><li>Cerca elétrica e alarmes</li><li>Nobreaks e energia</li><li>Acessórios</li></ul>
-        <a class="div-link" href="#contato" data-interest="Atlas Store (em breve)">Quero ser avisado <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-      </article>
-      <article class="div-card reveal" id="cloud" data-num="06">
-        <div class="div-ico"><svg viewBox="0 0 24 24"><path d="M7 18.5h10.5a4.3 4.3 0 0 0 .9-8.5A6 6 0 0 0 6.7 8.6 4.8 4.8 0 0 0 7 18.5z"/></svg></div>
-        <h3>Atlas <span>Cloud</span></h3>
-        <p class="tag"><strong>Em breve.</strong> Seus dados e sistemas na nuvem, com backup e acesso de qualquer lugar, sem depender de um único computador.</p>
-        <ul><li>Backup em nuvem</li><li>Servidores virtuais</li><li>E-mail corporativo</li><li>Gravação de câmeras</li><li>Acesso remoto seguro</li><li>Suporte contínuo</li></ul>
-        <a class="div-link" href="#contato" data-interest="Atlas Cloud (em breve)">Quero ser avisado <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-      </article>
-    </div>
-  </div>
-</section>
-
-<section class="store-sec" id="store" style="scroll-margin-top:70px">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <span class="kicker">Atlas Store</span>
-      <h2>Produtos para <span>cada projeto</span></h2>
-      <p><strong>Em breve.</strong> A loja está sendo montada. Enquanto isso, fale com a Atlas pelo WhatsApp sobre internet e câmeras.</p>
-    </div>
-    <div class="store-tabs" role="tablist" aria-label="Categorias da Atlas Store" id="storeTabs"></div>
-    <div class="store-panel reveal">
-      <div>
-        <h3 id="storeTitle"></h3>
-        <p id="storeDesc"></p>
-        <div class="store-items" id="storeItems"></div>
-      </div>
-      <div>
-        <p class="store-note"><strong>Não sabe qual modelo escolher?</strong><br>Conte o que você quer montar e a Atlas indica o equipamento certo — sem empurrar o mais caro.</p>
-        <a class="btn btn-primary" href="#contato" data-interest="Atlas Store (em breve)" style="margin-top:20px">Quero ser avisado</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="netguard" style="scroll-margin-top:70px">
-  <div class="wrap">
-    <div class="ng-grid">
-      <div class="reveal">
-        <span class="kicker">Em breve na Atlas</span>
-        <h2 class="display" style="font-size:clamp(1.9rem,4vw,2.8rem);font-weight:900;font-style:italic">NetGuard <span>AI</span></h2>
-        <p style="color:var(--muted);margin-top:14px;font-size:1.05rem;max-width:52ch">Em breve: o guardião inteligente da sua rede. O NetGuard AI vai acompanhar câmeras, roteadores e dispositivos, aprende o comportamento normal da sua estrutura e avisa quando algo sai do padrão — antes de virar problema.</p>
-        <div class="ng-feats">
-          <div class="ng-feat">
-            <span class="dot"><svg viewBox="0 0 24 24"><path d="M3 12h4l2.5-6 4 12L16 12h5"/></svg></span>
-            <div><h4>Monitoramento contínuo</h4><p>Status de câmeras, links e equipamentos em um painel só, atualizado em tempo real.</p></div>
-          </div>
-          <div class="ng-feat">
-            <span class="dot"><svg viewBox="0 0 24 24"><path d="M12 4a6 6 0 0 1 6 6c0 4 1.5 5.5 1.5 5.5h-15S6 14 6 10a6 6 0 0 1 6-6zM10 19a2.2 2.2 0 0 0 4 0"/></svg></span>
-            <div><h4>Alertas inteligentes</h4><p>Queda de câmera, dispositivo desconhecido no Wi-Fi ou link instável: você fica sabendo na hora.</p></div>
-          </div>
-          <div class="ng-feat">
-            <span class="dot"><svg viewBox="0 0 24 24"><path d="M5 20V10M12 20V4M19 20v-8"/></svg></span>
-            <div><h4>Relatórios claros</h4><p>Histórico de disponibilidade e ocorrências para decidir manutenção com base em dados, não em achismo.</p></div>
-          </div>
-        </div>
-        <a class="btn btn-primary" href="#contato" data-interest="NetGuard AI (em breve)" style="margin-top:28px">Quero ser avisado do lançamento</a>
-      </div>
-      <div class="dash reveal" aria-label="Painel demonstrativo do NetGuard AI">
-        <div class="dash-head">
-          <span class="t">NetGuard <span>AI</span></span>
-          <span class="live"><i></i>MONITORANDO</span>
-        </div>
-        <div class="dash-tabs" role="tablist" aria-label="Visões do painel">
-          <button role="tab" aria-selected="true" data-pane="pane-mon">Monitoramento</button>
-          <button role="tab" aria-selected="false" data-pane="pane-alert">Alertas</button>
-          <button role="tab" aria-selected="false" data-pane="pane-rel">Relatórios</button>
-        </div>
-        <div class="dash-pane on" id="pane-mon">
-          <div class="dash-stats">
-            <div class="dash-stat"><b>12<em>/12</em></b><span>Câmeras online</span></div>
-            <div class="dash-stat"><b>98<em>,6%</em></b><span>Link disponível</span></div>
-            <div class="dash-stat"><b>0</b><span>Falhas agora</span></div>
-          </div>
-          <div class="dash-chart">
-            <div class="cap">Tráfego da rede — últimas 12h</div>
-            <svg viewBox="0 0 520 150" width="100%" aria-hidden="true">
-              <defs><linearGradient id="fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#00d4ff" stop-opacity=".38"/><stop offset="1" stop-color="#00d4ff" stop-opacity="0"/></linearGradient></defs>
-              <g stroke="rgba(0,212,255,.14)"><path d="M0 37H520M0 75H520M0 112H520"/></g>
-              <path d="M0 118 C50 112,80 88,120 92 S190 58,230 66 S310 34,355 48 S450 26,520 38 L520 150 L0 150 Z" fill="url(#fill)"/>
-              <path d="M0 118 C50 112,80 88,120 92 S190 58,230 66 S310 34,355 48 S450 26,520 38" fill="none" stroke="#00d4ff" stroke-width="2.6" stroke-linecap="round"/>
-              <circle cx="355" cy="48" r="4.5" fill="#fff" stroke="#00d4ff" stroke-width="2.4"/>
-            </svg>
-          </div>
-        </div>
-        <div class="dash-pane" id="pane-alert">
-          <div class="alert-row"><span class="sev ok">OK</span><p>Todas as câmeras gravando normalmente<small>Verificação automática concluída</small></p></div>
-          <div class="alert-row"><span class="sev warn">ATENÇÃO</span><p>Dispositivo novo conectado ao Wi-Fi<small>Confira se é um aparelho conhecido da casa ou da empresa</small></p></div>
-          <div class="alert-row"><span class="sev info">INFO</span><p>Backup das gravações enviado para a nuvem<small>Cópia de segurança concluída sem erros</small></p></div>
-          <div class="alert-row"><span class="sev ok">OK</span><p>Link de internet estável nas últimas 24h<small>Sem quedas registradas no período</small></p></div>
-        </div>
-        <div class="dash-pane" id="pane-rel">
-          <div class="dash-stats">
-            <div class="dash-stat"><b>99<em>,2%</em></b><span>Disponibilidade do mês</span></div>
-            <div class="dash-stat"><b>3</b><span>Ocorrências resolvidas</span></div>
-            <div class="dash-stat"><b>24<em>h</em></b><span>Gravação protegida</span></div>
-          </div>
-          <div class="alert-row"><span class="sev info">RESUMO</span><p>Rede saudável: nenhum equipamento pedindo manutenção<small>Próxima revisão preventiva sugerida em 30 dias</small></p></div>
-          <div class="alert-row"><span class="sev ok">OK</span><p>Relatório mensal pronto para baixar<small>Disponibilidade, alertas e recomendações</small></p></div>
-        </div>
-        <p class="dash-note">Painel demonstrativo do NetGuard AI</p>
-      </div>
     </div>
   </div>
 </section>
@@ -483,12 +399,12 @@ footer{background:linear-gradient(180deg,#07142c,#02071a);border-top:1px solid v
     <div class="sec-head reveal">
       <span class="kicker">Sobre a Atlas</span>
       <h2>Tecnologia que integra. <span>Conectividade que aproxima.</span></h2>
-      <p>A Atlas Conecta reúne serviços, infraestrutura, comércio e desenvolvimento tecnológico em um ecossistema integrado — e trabalha sem gambiarra e sem surpresa: você sabe o que vai ser feito, quanto custa e como fica depois da instalação.</p>
+      <p>A Atlas Conecta atende hoje com internet, câmeras de segurança e pequenas instalações elétricas — sem gambiarra e sem surpresa: você sabe o que vai ser feito e como fica depois da instalação. Novas áreas serão ativadas aos poucos.</p>
     </div>
     <div class="steps">
-      <div class="step reveal"><b>01</b><h4>Levantamento</h4><p>Entendemos o local, a necessidade e o orçamento antes de indicar qualquer equipamento.</p></div>
+      <div class="step reveal"><b>01</b><h4>Levantamento</h4><p>Entendemos o local e a necessidade antes de indicar qualquer solução.</p></div>
       <div class="step reveal"><b>02</b><h4>Projeto e proposta</h4><p>Você recebe a solução desenhada, com equipamentos e valores claros para aprovar.</p></div>
-      <div class="step reveal"><b>03</b><h4>Instalação</h4><p>Execução limpa e organizada, com testes na sua frente e tudo funcionando no celular.</p></div>
+      <div class="step reveal"><b>03</b><h4>Instalação</h4><p>Execução limpa e organizada, com testes e conferência do serviço entregue.</p></div>
       <div class="step reveal"><b>04</b><h4>Suporte</h4><p>Acompanhamento depois da entrega: manutenção, ajustes e expansão quando precisar.</p></div>
     </div>
     <figure class="brand-img reveal">
@@ -498,17 +414,33 @@ footer{background:linear-gradient(180deg,#07142c,#02071a);border-top:1px solid v
   </div>
 </section>
 
+<section class="soon-sec" id="em-breve" style="scroll-margin-top:70px">
+  <div class="wrap">
+    <div class="soon-box reveal">
+      <h2>Novas áreas em breve</h2>
+      <p>Networks, Software, Store, Cloud e NetGuard AI estão em preparação e serão ativados aos poucos. Hoje, o atendimento da Atlas é internet, câmeras de segurança e pequenas instalações elétricas pelo WhatsApp <a href="https://wa.me/5571982098092" target="_blank" rel="noopener"><strong>(71) 98209-8092</strong></a>.</p>
+      <div class="soon-list" aria-label="Áreas futuras da Atlas Conecta">
+        <a href="#contato" id="networks" data-interest="Atlas Networks (em breve)">Atlas Networks <small>em breve</small></a>
+        <a href="#contato" id="software" data-interest="Atlas Software (em breve)">Atlas Software <small>em breve</small></a>
+        <a href="#contato" id="store" data-interest="Atlas Store (em breve)">Atlas Store <small>em breve</small></a>
+        <a href="#contato" id="cloud" data-interest="Atlas Cloud (em breve)">Atlas Cloud <small>em breve</small></a>
+        <a href="#contato" id="netguard" data-interest="NetGuard AI (em breve)">NetGuard AI <small>em breve</small></a>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="contact-sec" id="contato" style="scroll-margin-top:70px">
   <div class="wrap">
     <div class="contact-grid">
       <div class="contact-info reveal">
         <span class="kicker">Contato</span>
         <h2 class="display" style="font-size:clamp(1.9rem,4vw,2.7rem);font-weight:900;font-style:italic">Vamos montar <span>seu projeto?</span></h2>
-        <p>Conte o que você precisa — um plano de internet ou câmeras de segurança. Chame no WhatsApp <a href="https://wa.me/5571982098092" target="_blank" rel="noopener"><strong>(71) 98209-8092</strong></a>, no Instagram <a href="https://instagram.com/atlasconecta_net" target="_blank" rel="noopener"><strong>@atlasconecta_net</strong></a> ou preencha o formulário. Consulte a cobertura no seu endereço.</p>
+        <p>Conte o que você precisa — internet, câmeras de segurança ou uma pequena instalação elétrica. Chame no WhatsApp <a href="https://wa.me/5571982098092" target="_blank" rel="noopener"><strong>(71) 98209-8092</strong></a>, no Instagram <a href="https://instagram.com/atlasconecta_net" target="_blank" rel="noopener"><strong>@atlasconecta_net</strong></a> ou preencha o formulário.</p>
         <div class="contact-lines">
           <div class="contact-line">
             <svg viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5z"/></svg>
-            <span><small>WhatsApp</small><strong><a href="https://wa.me/5571982098092" target="_blank" rel="noopener">(71) 98209-8092</a> — orçamento sem compromisso</strong></span>
+            <span><small>Telefone / WhatsApp</small><strong><a href="https://wa.me/5571982098092" target="_blank" rel="noopener">(71) 98209-8092</a> — peça seu orçamento</strong></span>
           </div>
           <div class="contact-line">
             <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.9 5.7 3.9 9S14.6 18.4 12 21c-2.6-2.6-3.9-5.7-3.9-9S9.4 5.6 12 3z"/></svg>
@@ -526,8 +458,9 @@ footer{background:linear-gradient(180deg,#07142c,#02071a);border-top:1px solid v
         <div class="field">
           <label for="f-interesse">Área de interesse</label>
           <select id="f-interesse" name="interesse">
-            <option>Atlas Telecom</option>
-            <option>Atlas Security</option>
+            <option>Planos de internet</option>
+            <option>Câmeras de segurança</option>
+            <option>Pequenas instalações elétricas</option>
             <option>Atlas Networks (em breve)</option>
             <option>Atlas Software (em breve)</option>
             <option>Atlas Store (em breve)</option>
@@ -536,7 +469,7 @@ footer{background:linear-gradient(180deg,#07142c,#02071a);border-top:1px solid v
             <option>Outro / ainda não sei</option>
           </select>
         </div>
-        <div class="field"><label for="f-msg">O que você precisa? *</label><textarea id="f-msg" name="mensagem" placeholder="Ex.: Quero instalar 4 câmeras na minha loja e ver pelo celular."></textarea></div>
+        <div class="field"><label for="f-msg">O que você precisa? *</label><textarea id="f-msg" name="mensagem" placeholder="Ex.: Quero internet e câmeras na minha loja, ou uma pequena instalação elétrica em casa."></textarea></div>
         <div class="form-actions">
           <button type="submit" class="btn btn-primary">Enviar pelo WhatsApp</button>
         </div>
@@ -555,14 +488,13 @@ footer{background:linear-gradient(180deg,#07142c,#02071a);border-top:1px solid v
         <span><span class="bname">ATLAS <span>CONECTA</span></span><span class="bsub">Global Technology &amp; Connectivity</span></span>
       </a>
       <nav aria-label="Navegação do rodapé">
-        <a href="#telecom">Telecom</a><a href="#security">Security</a><a href="#networks">Networks</a>
-        <a href="#software">Software</a><a href="#store">Store</a><a href="#cloud">Cloud</a>
-        <a href="#netguard">NetGuard AI</a><a href="#contato">Contato</a>
+        <a href="#telecom">Internet</a><a href="#security">Câmeras</a><a href="#eletrica">Instalações elétricas</a>
+        <a href="#em-breve">Em breve</a><a href="#contato">Contato</a>
       </nav>
     </div>
     <div class="copy">
       <span>© <span id="year"></span> Atlas Conecta. Todos os direitos reservados.</span>
-      <span>Internet · Câmeras de segurança · <a href="https://wa.me/5571982098092" target="_blank" rel="noopener">(71) 98209-8092</a> · <a href="https://instagram.com/atlasconecta_net" target="_blank" rel="noopener">@atlasconecta_net</a> · www.atlasconecta.net.br</span>
+      <span>Internet · Câmeras de segurança · Pequenas instalações elétricas · <a href="https://wa.me/5571982098092" target="_blank" rel="noopener">(71) 98209-8092</a> · <a href="https://instagram.com/atlasconecta_net" target="_blank" rel="noopener">@atlasconecta_net</a> · www.atlasconecta.net.br</span>
     </div>
   </div>
 </footer>
@@ -590,57 +522,13 @@ footer{background:linear-gradient(180deg,#07142c,#02071a);border-top:1px solid v
       }
     });
   }, {rootMargin:"-40% 0px -55% 0px"});
-  ["inicio","telecom","security","networks","software","store","cloud","netguard"].forEach(function(id){
+  ["inicio","telecom","security","eletrica","em-breve","contato"].forEach(function(id){
     var el = document.getElementById(id); if(el) obs.observe(el);
   });
   var robs = new IntersectionObserver(function(entries){
     entries.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add("in"); robs.unobserve(en.target); } });
   }, {threshold:.12});
   document.querySelectorAll(".reveal").forEach(function(el){ robs.observe(el); });
-  var cats = [
-    {name:"Segurança", title:"Segurança <span>eletrônica</span>",
-     desc:"Tudo para montar ou ampliar seu sistema de câmeras e proteção, com equipamentos compatíveis entre si e prontos para ver pelo celular.",
-     items:["Câmeras IP e analógicas","DVR e NVR","Cerca elétrica","Alarmes e sensores","Fechaduras e controle de acesso","Fontes e baluns"]},
-    {name:"Redes", title:"Redes e <span>conectividade</span>",
-     desc:"Equipamentos para a rede funcionar sem queda: do roteador certo para o tamanho do local ao cabeamento bem feito.",
-     items:["Roteadores e access points","Switches","Cabos de rede e fibra","Conectores e patch panels","Racks e organizadores","Testadores de rede"]},
-    {name:"Telecom", title:"Telecom e <span>telefonia</span>",
-     desc:"Aparelhos e acessórios para voz e dados, para casa e para a operação da sua empresa.",
-     items:["Telefones IP","Headsets","PABX e ramais","Antenas e repetidores","Interfones","Acessórios de instalação"]},
-    {name:"Energia", title:"Energia e <span>proteção</span>",
-     desc:"Proteção para câmeras, roteadores e computadores continuarem ligados — e vivos — quando a energia oscila.",
-     items:["Nobreaks","Fontes chaveadas","Protetores contra surto","Baterias","Extensões e filtros de linha"]},
-    {name:"Informática", title:"Informática e <span>acessórios</span>",
-     desc:"Os itens do dia a dia que completam a instalação e a rotina de trabalho.",
-     items:["HDs para gravação","Cartões de memória","Suportes e caixas de passagem","Ferramentas","Periféricos"]}
-  ];
-  var tabsBox = document.getElementById("storeTabs");
-  var sTitle = document.getElementById("storeTitle"), sDesc = document.getElementById("storeDesc"), sItems = document.getElementById("storeItems");
-  function showCat(i){
-    var c = cats[i];
-    sTitle.innerHTML = c.title;
-    sDesc.textContent = c.desc;
-    sItems.innerHTML = "";
-    c.items.forEach(function(it){ var s = document.createElement("span"); s.textContent = it; sItems.appendChild(s); });
-    tabsBox.querySelectorAll("button").forEach(function(b, j){ b.setAttribute("aria-selected", j === i ? "true" : "false"); });
-  }
-  cats.forEach(function(c, i){
-    var b = document.createElement("button");
-    b.type = "button"; b.textContent = c.name; b.setAttribute("role","tab");
-    b.setAttribute("aria-selected", i === 0 ? "true" : "false");
-    b.addEventListener("click", function(){ showCat(i); });
-    tabsBox.appendChild(b);
-  });
-  showCat(0);
-  var dashTabs = document.querySelectorAll(".dash-tabs button");
-  dashTabs.forEach(function(b){
-    b.addEventListener("click", function(){
-      dashTabs.forEach(function(x){ x.setAttribute("aria-selected","false"); });
-      b.setAttribute("aria-selected","true");
-      document.querySelectorAll(".dash-pane").forEach(function(p){ p.classList.remove("on"); });
-      document.getElementById(b.getAttribute("data-pane")).classList.add("on");
-    });
-  });
   var interesse = document.getElementById("f-interesse");
   document.querySelectorAll("[data-interest]").forEach(function(el){
     el.addEventListener("click", function(){ interesse.value = el.getAttribute("data-interest"); });
